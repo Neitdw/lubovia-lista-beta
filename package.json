@@ -1,0 +1,8 @@
+{
+  "name": "clubovia-lista-beta",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Strona Clubovii z zapisem na listę beta dla wybranych akademii piłkarskich.",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
