@@ -36,3 +36,9 @@ Sekcje z filarami, 14 modułami i czterema widokami zniknęły. Najważniejsze f
 - Użycie nazw klubów na stronie sprzedażowej. Wartości sprawdzone 29 grudnia 2026 na oficjalnych stronach, nazwy uproszczone.
 - Zakres pomocy w ustalaniu wartości.
 - Czy funkcje pokazane na ekranach będą w wersji beta.
+
+## Sprawdzone
+
+- Chromium i WebKit (silnik Safari), szerokości 1440 i 390: nic nie wychodzi poza ekran, przełączniki i komunikat formularza działają, zdjęcia się wczytują.
+- Tekst: 725 słów razem z ekranami i ukrytymi zakładkami.
+- Niesprawdzone: Firefox, aplikacja Safari i prawdziwe telefony.
