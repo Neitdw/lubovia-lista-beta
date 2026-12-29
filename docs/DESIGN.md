@@ -25,12 +25,20 @@ Rozważone kierunki:
 | Widok dyrektora | czarne | kamera przechodzi z trybuny do widoku z góry, piłka łączy 4 obszary |
 | Liczby | jasne | koszulki na wieszaku: 5, 14, 4, 1 |
 | Problem | jasne | brak, trzy problemy po jednym zdaniu |
+| Wartości | żółte | lista wartości dużych klubów, kliknięta łączy się z czarnym opisem zachowań; trzy kroki pomocy |
 | Pięć filarów | czarne | 11 punktów zmienia ustawienie dla każdego filaru |
 | Cztery widoki | jasne | rząd małych zakładek i żółty panel |
 | Second Coach, PGS | czarne | klikalny przykład: pytanie trenera i trzy warianty z uzasadnieniem; pasek 7 dni |
 | 14 modułów | żółte | klikalne moduły na boisku, krótki opis w panelu obok |
 | Pytania | jasne | dwie kolumny zwijanych pytań |
 | Zapis | czarne | brak, trzy korzyści i krótki formularz; pola opcjonalne są zwinięte |
+
+## Sekcja Wartości
+
+- **Skąd treść:** z roboczej wersji strony właściciela (sekcja „Pomożemy Wam wybrać wartości klubu”). Opisy zachowań to propozycje Clubovii, a nie cytaty z klubów.
+- **Kluby:** sprawdzone 29 grudnia 2026 na oficjalnych stronach podlinkowanych pod sekcją, bez logotypów. Nazwy wartości są uproszczone: np. „spirit of sacrifice” i „effort” to u nas zaangażowanie, a „collaborazione” to praca zespołowa.
+- **Poprawka względem oryginału:** Atalanta podaje także szacunek, więc została dopisana.
+- **Do potwierdzenia:** użycie nazw klubów na stronie sprzedażowej oraz zakres pomocy (pytania do zarządu, propozycja, przełożenie na zachowania).
 
 ## Zasady
 
@@ -41,6 +49,6 @@ Rozważone kierunki:
 
 ## Sprawdzone 2026-12-29
 
-W przeglądarce opartej na Chromium: szerokości 1440, 900, 390 i 320 px bez poziomego przewijania, zakładki myszą i strzałkami, błąd formularza, poprawny zapis, duplikat e-maila, wszystkie moduły i warianty Second Coach, ograniczony ruch.
+W przeglądarce opartej na Chromium: szerokości 1440, 900, 390 i 320 px bez poziomego przewijania, zakładki myszą i strzałkami, błąd formularza, poprawny zapis, duplikat e-maila, wszystkie wartości (myszą i klawiaturą), moduły i warianty Second Coach, ograniczony ruch.
 
 Niesprawdzone: Safari, Firefox, fizyczne telefony, czytniki ekranu, wpływ na liczbę zapisów.

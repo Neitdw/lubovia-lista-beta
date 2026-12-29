@@ -58,6 +58,32 @@ modules.forEach((b, i) => {
 });
 info.style.order = 1;
 
+// Wartości: nazwa, definicja, zawodnik, trener, rodzic. Na telefonie opis pojawia się pod klikniętą wartością
+const VALUES = {
+  szacunek: ['Szacunek', 'Każdego traktujemy godnie: kolegę, rywala, sędziego i pracownika klubu.', 'Podaje rękę rywalowi i nie komentuje decyzji sędziego.', 'Zwraca się do dzieci po imieniu i nie krzyczy na nie.', 'Kibicuje bez obrażania rywali i sędziego.'],
+  pokora: ['Pokora', 'Znamy swoją wartość i wciąż się uczymy.', 'Słucha uwag i pomaga słabszym, także gdy jest najlepszy.', 'Pyta innych trenerów o opinię i przyznaje, czego nie wie.', 'Nie porównuje dziecka z kolegami.'],
+  zespol: ['Praca zespołowa', 'Wynik drużyny jest ważniejszy niż własny popis.', 'Wraca do obrony i cieszy się z gola kolegi.', 'Nagradza asystę i pracę bez piłki.', 'Chwali całą drużynę, nie tylko swoje dziecko.'],
+  zaangazowanie: ['Zaangażowanie', 'Dajemy z siebie tyle, ile dziś możemy.', 'Pracuje tak samo, gdy trener nie patrzy.', 'Jest skupiony na grupie, bez telefonu w ręku.', 'Pomaga przy turniejach i wydarzeniach klubu.'],
+  wlasna: ['Wasza wartość', 'Dodajecie własną, jeśli nie ma jej na liście.', 'Zapisujecie, po czym poznacie ją na boisku.', 'Zapisujecie, co robi trener, żeby dać przykład.', 'Zapisujecie, jak pomaga rodzic.']
+};
+const values = [...document.querySelectorAll('[data-value]')], valueInfo = document.getElementById('value-info');
+values.forEach((b, i) => {
+  b.style.order = i * 2;
+  b.addEventListener('click', () => {
+    // krótkie słowa nie zostają na końcu wiersza
+    const [name, about, ...who] = VALUES[b.dataset.value].map(t => t.replace(/ ([aiowzu]) /gi, ' $1\u00a0'));
+    const top = b.getBoundingClientRect().top;
+    press(values, b);
+    valueInfo.style.order = i * 2 + 1;
+    valueInfo.querySelector('h3').textContent = name;
+    valueInfo.querySelector('p').textContent = about;
+    valueInfo.querySelectorAll('dd').forEach((d, k) => { d.textContent = who[k]; });
+    // na telefonie kliknięta wartość zostaje pod palcem, choć opis wyżej się zwija
+    scrollBy({ top: b.getBoundingClientRect().top - top, behavior: 'instant' });
+  });
+});
+valueInfo.style.order = 1;
+
 async function refreshCount() {
   try {
     const r = await fetch('/api/signups/count');
