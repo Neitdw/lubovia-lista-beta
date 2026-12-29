@@ -46,6 +46,7 @@ strony, bez `server.js`: zapis na listę jest tam wyłączony i formularz mówi 
 
 ```bash
 npm run podglad          # wgrywa bieżącą wersję z public/
+npm run podglad:test     # wersja próbna pod osobnym linkiem, główny adres bez zmian
 npm run podglad:cofnij   # wraca do poprzedniej wersji (albo: -- ID)
 npm run podglad:lista    # ostatnie wersje
 ```

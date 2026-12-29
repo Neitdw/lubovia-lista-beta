@@ -25,6 +25,7 @@ Rozważone kierunki:
 | Widok dyrektora | czarne | kamera przechodzi z trybuny do widoku z góry, piłka łączy 4 obszary |
 | Liczby | jasne | koszulki na wieszaku: 5, 14, 4, 1 |
 | Problem | jasne | brak, trzy problemy po jednym zdaniu |
+| Trening mentalny | czarne | pięć tematów ze zdjęciem i prostym rysunkiem, pod nimi klikalne ćwiczenie „Zbuduj nawyk” |
 | Wartości | żółte | lista wartości dużych klubów, kliknięta łączy się z czarnym opisem zachowań; trzy kroki pomocy |
 | Pięć filarów | czarne | 11 punktów zmienia ustawienie dla każdego filaru |
 | Cztery widoki | jasne | rząd małych zakładek i żółty panel |
@@ -39,6 +40,13 @@ Rozważone kierunki:
 - **Kluby:** sprawdzone 29 grudnia 2026 na oficjalnych stronach podlinkowanych pod sekcją, bez logotypów. Nazwy wartości są uproszczone: np. „spirit of sacrifice” i „effort” to u nas zaangażowanie, a „collaborazione” to praca zespołowa.
 - **Poprawka względem oryginału:** Atalanta podaje także szacunek, więc została dopisana.
 - **Do potwierdzenia:** użycie nazw klubów na stronie sprzedażowej oraz zakres pomocy (pytania do zarządu, propozycja, przełożenie na zachowania).
+
+## Sekcja Trening mentalny
+
+- **Zakres:** jedyna nowa sekcja, między problemem a wartościami. Pozostałe sekcje są bez zmian względem `redesign/nowa-szata-graficzna`.
+- **Zdjęcia:** tylko w tej sekcji, wygenerowane przez AI, z podpisem.
+- **Ćwiczenie:** przykład od Prototype Buildera, nic nie zapisuje.
+- **Do potwierdzenia:** treść opisów, reakcje w ćwiczeniu oraz to, że „dywersyfikacja odroczona” z notatki właściciela oznacza odroczoną gratyfikację.
 
 ## Zasady
 

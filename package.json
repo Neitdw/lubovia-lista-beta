@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "podglad": "node scripts/podglad.js wgraj",
+    "podglad:test": "node scripts/podglad.js test",
     "podglad:cofnij": "node scripts/podglad.js cofnij",
     "podglad:lista": "node scripts/podglad.js lista"
   },
