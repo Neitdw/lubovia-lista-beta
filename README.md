@@ -8,7 +8,7 @@ Treść oparta na wizji Academy OS v5: 5 filarów (tożsamość i zarządzanie, 
 i mecze, rozwój zawodnika, trenerzy i specjaliści, dane/AI/doskonalenie), widoki
 Dyrektor/Trener/Zawodnik/Rodzic, Second Coach, Performance Game System™ i 14 modułów.
 Design system właściciela: czerń `#141414`, żółć `#F5C518`, jasne tło `#F4F4F2`,
-Outfit + Inter, motyw „CODZIENNIE +1%", prawdziwe logo S8 (SVG w `public/assets/`).
+krój Archivo (lokalnie, w `public/assets/fonts/`), motyw „CODZIENNIE +1%", prawdziwe logo S8 (SVG w `public/assets/`).
 
 ## Uruchomienie
 
@@ -43,6 +43,7 @@ Klucz ustawiasz zmienną środowiskową `ADMIN_KEY` (domyślnie `clubovia-admin`
 
 - `server.js` — serwer HTTP bez frameworka: pliki statyczne, API zapisów, widok admina.
 - `public/index.html`, `public/styles.css`, `public/app.js` — strona.
+- `public/motion.js` — animacje boiska; `docs/DESIGN.md` — opis koncepcji graficznej.
 - `public/assets/` — logo S8 i favicon w SVG.
 
 Uwaga: paczka logo S8 zawiera też warianty PNG/JPG/PDF; w repozytorium są tylko

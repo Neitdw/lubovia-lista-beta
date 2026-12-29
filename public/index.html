@@ -11,11 +11,13 @@
 <meta property="og:title" content="Clubovia — cała akademia w jednym systemie">
 <meta property="og:description" content="Administracja, finanse, szkolenie i rozwój zawodnika w jednym miejscu. Wersja beta dla wybranych akademii — zapisz się na listę.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#141414">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+<a class="skip" href="#beta">Zapisz się na listę beta</a>
 
 <header class="top">
   <img class="logo" src="assets/logo-ciemne.svg" alt="clubovia">
@@ -24,45 +26,58 @@
   </nav>
 </header>
 
+<main>
 <section class="hero">
   <p class="kicker">WERSJA BETA DLA WYBRANYCH AKADEMII · CODZIENNIE +1%</p>
-  <h1>Cała akademia<br>w jednym systemie.<br><span class="y">Rozwój codziennie +1%.</span></h1>
-  <p class="lead">Clubovia łączy administrację, finanse, szkolenie i rozwój zawodnika w jednym miejscu — zamiast Excela, WhatsAppa i pięciu osobnych narzędzi. Dyrektor, trener, zawodnik i rodzic pracują na tych samych danych.</p>
-  <div class="cta-row">
-    <a class="btn" href="#beta">Zapisz się jako pierwszy na listę beta</a>
-    <span class="count" id="count"></span>
-  </div>
-  <p class="microtrust">Zapis zajmuje mniej niż minutę · Bez zobowiązania do zakupu · Zaproszenia w kolejności zgłoszeń</p>
-  <div class="proof-strip" aria-label="Clubovia w liczbach">
-    <div><strong>5</strong><span>filarów systemu</span></div>
-    <div><strong>14</strong><span>modułów ekosystemu</span></div>
-    <div><strong>4</strong><span>widoki: dyrektor, trener, zawodnik, rodzic</span></div>
-    <div><strong>1</strong><span>profil i historia zawodnika</span></div>
-  </div>
-  <div class="product-card" aria-label="Podgląd widoku dyrektora Clubovii">
-    <div class="product-head"><span>Widok dyrektora</span><span class="live-dot">akademia pod kontrolą</span></div>
-    <div class="product-grid">
-      <div><span>Składki</span><strong>zaległości i monity</strong></div>
-      <div><span>Obecności</span><strong>każda drużyna dziś</strong></div>
-      <div><span>Zawodnik 360°</span><strong>jedna historia rozwoju</strong></div>
-      <div><span>Alerty</span><strong>dokumenty, obciążenia, RPE</strong></div>
+  <h1>Cała akademia<br>w jednym systemie.<br><span class="step">Rozwój codziennie <span class="up">+1%.</span></span></h1>
+  <div class="hero-row">
+    <p class="lead">Clubovia łączy administrację, finanse, szkolenie i rozwój zawodnika w jednym miejscu — zamiast Excela, WhatsAppa i pięciu osobnych narzędzi. Dyrektor, trener, zawodnik i rodzic pracują na tych samych danych.</p>
+    <div class="hero-action">
+      <a class="btn btn-dark" href="#beta">Zapisz się jako pierwszy na listę beta</a>
+      <p class="count" id="count"></p>
+      <p class="microtrust">Zapis zajmuje mniej niż minutę · Bez zobowiązania do zakupu · Zaproszenia w kolejności zgłoszeń</p>
     </div>
   </div>
-  <svg class="vline" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,100 480,100 600,20 1200,20" fill="none" stroke="#F5C518" stroke-width="6"/></svg>
+</section>
+
+<section class="stage" id="stage" aria-label="Podgląd widoku dyrektora Clubovii">
+  <div class="stage-pin">
+    <canvas id="pitch" aria-hidden="true"></canvas>
+    <div class="stage-head"><h2>Widok dyrektora</h2><p>akademia pod kontrolą</p></div>
+    <ul class="stations">
+      <li><span>Składki</span><strong>zaległości i monity</strong></li>
+      <li><span>Obecności</span><strong>każda drużyna dziś</strong></li>
+      <li><span>Zawodnik 360°</span><strong>jedna historia rozwoju</strong></li>
+      <li><span>Alerty</span><strong>dokumenty, obciążenia, RPE</strong></li>
+    </ul>
+  </div>
+</section>
+
+<section class="kit" aria-label="Clubovia w liczbach">
+  <ul class="rail" id="rail">
+    <li><div class="shirt"><svg viewBox="0 -44 200 250" aria-hidden="true"><path class="hanger" d="M100 -44v20M100 -24q-12 14 -46 46M100 -24q12 14 46 46"/><path class="cloth" d="M70 16 28 34 3 90l36 15 9-19v114h104V86l9 19 36-15-25-56-42-18c-9 17-51 17-60 0Z"/><path class="trim" d="M3 90l36 15M197 90l-36 15M70 16c9 17 51 17 60 0"/></svg><strong>5</strong></div><span>filarów systemu</span></li>
+    <li><div class="shirt"><svg viewBox="0 -44 200 250" aria-hidden="true"><path class="hanger" d="M100 -44v20M100 -24q-12 14 -46 46M100 -24q12 14 46 46"/><path class="cloth" d="M70 16 28 34 3 90l36 15 9-19v114h104V86l9 19 36-15-25-56-42-18c-9 17-51 17-60 0Z"/><path class="trim" d="M3 90l36 15M197 90l-36 15M70 16c9 17 51 17 60 0"/></svg><strong>14</strong></div><span>modułów ekosystemu</span></li>
+    <li><div class="shirt"><svg viewBox="0 -44 200 250" aria-hidden="true"><path class="hanger" d="M100 -44v20M100 -24q-12 14 -46 46M100 -24q12 14 46 46"/><path class="cloth" d="M70 16 28 34 3 90l36 15 9-19v114h104V86l9 19 36-15-25-56-42-18c-9 17-51 17-60 0Z"/><path class="trim" d="M3 90l36 15M197 90l-36 15M70 16c9 17 51 17 60 0"/></svg><strong>4</strong></div><span>widoki: dyrektor, trener, zawodnik, rodzic</span></li>
+    <li><div class="shirt"><svg viewBox="0 -44 200 250" aria-hidden="true"><path class="hanger" d="M100 -44v20M100 -24q-12 14 -46 46M100 -24q12 14 46 46"/><path class="cloth" d="M70 16 28 34 3 90l36 15 9-19v114h104V86l9 19 36-15-25-56-42-18c-9 17-51 17-60 0Z"/><path class="trim" d="M3 90l36 15M197 90l-36 15M70 16c9 17 51 17 60 0"/></svg><strong>1</strong></div><span>profil i historia zawodnika</span></li>
+  </ul>
 </section>
 
 <section class="problem">
   <h2>Akademia rośnie. System pracy nie nadąża.</h2>
+  <canvas class="drift" id="drift" aria-hidden="true"></canvas>
   <div class="grid3">
-    <div class="card"><h3>Rozproszone dane</h3><p>Składki w arkuszu, obecności na kartce, obserwacje zawodników w głowach trenerów. Historia zawodnika znika przy zmianie trenera lub sezonu.</p></div>
-    <div class="card"><h3>Wartości na ścianie</h3><p>Wizja i standardy akademii istnieją w prezentacji, ale nie przekładają się na codzienne zachowania trenerów i zawodników.</p></div>
-    <div class="card"><h3>Decyzje bez danych</h3><p>Skład na mecz, obciążenia, rozwój zawodnika — decyzje zapadają na wyczucie, bo dane są w pięciu miejscach albo nie ma ich wcale.</p></div>
+    <div><h3>Rozproszone dane</h3><p>Składki w arkuszu, obecności na kartce, obserwacje zawodników w głowach trenerów. Historia zawodnika znika przy zmianie trenera lub sezonu.</p></div>
+    <div><h3>Wartości na ścianie</h3><p>Wizja i standardy akademii istnieją w prezentacji, ale nie przekładają się na codzienne zachowania trenerów i zawodników.</p></div>
+    <div><h3>Decyzje bez danych</h3><p>Skład na mecz, obciążenia, rozwój zawodnika — decyzje zapadają na wyczucie, bo dane są w pięciu miejscach albo nie ma ich wcale.</p></div>
   </div>
   <p class="section-cta"><a class="btn" href="#beta">Chcę dostęp jako pierwszy</a></p>
 </section>
 
-<section id="filary" class="dark">
-  <h2>Pięć filarów Clubovii</h2>
+<section id="filary">
+  <div class="pillars-side">
+    <h2>Pięć filarów Clubovii</h2>
+    <canvas id="board" aria-hidden="true"></canvas>
+  </div>
   <div class="pillars">
     <article><span>01</span><h3>Tożsamość i zarządzanie</h3><p>Wizja, wartości i standardy akademii przełożone na obserwowalne zachowania. CRM, nabory, dokumenty, komunikacja i pełne finanse — składki, obozy, turnieje, sprzęt i koszty.</p></article>
     <article><span>02</span><h3>Szkolenie i mecze</h3><p>Plany treningów i mikrocykli, taktyka, mecze, analiza rywala i wspólna kadra pierwszego zespołu, rezerw i juniorów.</p></article>
@@ -74,52 +89,71 @@
 
 <section id="widoki">
   <h2>Jeden system, cztery widoki pracy</h2>
-  <div class="tabs" role="tablist">
-    <button class="tab active" data-view="dyrektor">Dyrektor</button>
-    <button class="tab" data-view="trener">Trener</button>
-    <button class="tab" data-view="zawodnik">Zawodnik</button>
-    <button class="tab" data-view="rodzic">Rodzic</button>
+  <div class="views">
+    <div class="tabs" role="tablist" aria-label="Jeden system, cztery widoki pracy">
+      <button class="tab" role="tab" id="tab-dyrektor" aria-controls="view-panel" data-view="dyrektor">Dyrektor</button>
+      <button class="tab" role="tab" id="tab-trener" aria-controls="view-panel" data-view="trener">Trener</button>
+      <button class="tab" role="tab" id="tab-zawodnik" aria-controls="view-panel" data-view="zawodnik">Zawodnik</button>
+      <button class="tab" role="tab" id="tab-rodzic" aria-controls="view-panel" data-view="rodzic">Rodzic</button>
+    </div>
+    <div class="view-panel" id="view-panel" role="tabpanel" tabindex="0"></div>
   </div>
-  <div class="view-panel" id="view-panel"></div>
   <p class="section-cta"><a class="btn" href="#beta">Zapisz moją akademię na listę beta</a></p>
 </section>
 
 <section class="split">
   <div>
+    <svg class="routes" id="routes" viewBox="0 0 400 300" aria-hidden="true">
+      <path class="chalk" d="M20 20h360v260H20zM110 20v84h180V20M155 20v34h90V20M160 104a46 46 0 0 0 80 0"/>
+      <g class="rival"><circle cx="120" cy="130" r="8"/><circle cx="200" cy="146" r="8"/><circle cx="280" cy="130" r="8"/><circle cx="160" cy="196" r="8"/><circle cx="246" cy="200" r="8"/></g>
+      <path class="route" pathLength="1" d="M200 250C130 240 60 200 66 92"/><path class="route" pathLength="1" d="M200 250C190 200 222 170 238 84"/><path class="route" pathLength="1" d="M200 250C270 244 340 210 336 112"/>
+      <circle class="ball" cx="200" cy="250" r="11"/>
+      <g class="ends"><g><circle cx="66" cy="78" r="17"/><text x="66" y="84">A</text></g><g><circle cx="240" cy="70" r="17"/><text x="240" y="76">B</text></g><g><circle cx="336" cy="98" r="17"/><text x="336" y="104">C</text></g></g>
+    </svg>
     <h2>Second Coach: drugi trener w sztabie</h2>
     <p>Pytasz: „Jak zagrać z kolejnym przeciwnikiem, jak przygotować treningi i kogo możemy dobrać z drugiego zespołu lub juniorów?” Second Coach odpowiada wariantami strategii A/B/C, propozycją mikrocyklu i opcjami kadrowymi — zawsze z podstawą decyzji: źródłami danych, brakami i ryzykami. Decyzja zostaje po stronie trenera.</p>
   </div>
   <div>
+    <svg class="sprint" viewBox="0 0 400 300" aria-hidden="true"><path style="--i:0" d="M210.3 32.4A118 118 0 0 1 285.5 68.7"/><path style="--i:1" d="M298.3 84.7A118 118 0 0 1 316.9 166.1"/><path style="--i:2" d="M312.3 186.2A118 118 0 0 1 260.3 251.4"/><path style="--i:3" d="M241.7 260.4A118 118 0 0 1 158.3 260.4"/><path style="--i:4" d="M139.7 251.4A118 118 0 0 1 87.7 186.2"/><path style="--i:5" d="M83.1 166.1A118 118 0 0 1 101.7 84.7"/><path style="--i:6" d="M114.5 68.7A118 118 0 0 1 189.7 32.4"/><text x="200" y="179">7</text></svg>
     <h2>Performance Game System™</h2>
     <p>Rozwój zawodnika jako system zachowań, nie motywacja. 7-dniowe sprinty, pętla nawyku, protokół po błędzie, samoocena zawodnika zestawiona z oceną trenera i zadania domowe: mental, nawyki, technika, regeneracja.</p>
   </div>
 </section>
 
-<section id="moduly" class="dark">
+<section id="moduly">
   <h2>14 modułów jednego ekosystemu</h2>
+  <div class="squad" id="squad">
+  <svg viewBox="0 0 1050 680" preserveAspectRatio="none" aria-hidden="true"><path class="wide" d="M1 1h1048v678H1zM525 1v678M1 138h165v404H1M1 248h55v184H1M1049 138H884v404h165M1049 248h-55v184h55M166 267a92 92 0 0 1 0 146M884 267a92 92 0 0 0 0 146M617 340a92 92 0 1 1-184 0a92 92 0 1 1 184 0"/><path class="tall" d="M1 1h1048v678H1zM1 340h1048M219 1v82h612V1M372 1v32h306V1M219 679v-82h612v82M372 679v-32h306v32M678 340a153 45 0 1 1-306 0a153 45 0 1 1 306 0"/></svg>
   <ul class="modules">
-    <li>Academy Identity</li><li>CRM i zarządzanie</li><li>Academy Finance</li><li>Player 360</li>
-    <li>Training Planner</li><li>Performance Game System™</li><li>Testing &amp; Performance</li><li>Coach Development</li>
-    <li>Specialist Network</li><li>Match &amp; Opposition</li><li>Squad Intelligence</li><li>Second Coach</li>
-    <li>Parent Portal &amp; Media</li><li>Academy Intelligence</li>
+    <li style="--x:8.5;--y:50"><span>Academy Identity</span></li><li style="--x:27;--y:13"><span>CRM i zarządzanie</span></li><li style="--x:27;--y:38"><span>Academy Finance</span></li><li style="--x:27;--y:63"><span>Player 360</span></li>
+    <li style="--x:27;--y:88"><span>Training Planner</span></li><li style="--x:46;--y:22"><span>Performance Game System™</span></li><li style="--x:46;--y:50"><span>Testing &amp; Performance</span></li><li style="--x:46;--y:78"><span>Coach Development</span></li>
+    <li style="--x:66;--y:13"><span>Specialist Network</span></li><li style="--x:66;--y:38"><span>Match &amp; Opposition</span></li><li style="--x:66;--y:63"><span>Squad Intelligence</span></li><li style="--x:66;--y:88"><span>Second Coach</span></li>
+    <li style="--x:89;--y:28"><span>Parent Portal &amp; Media</span></li><li style="--x:89;--y:72"><span>Academy Intelligence</span></li>
   </ul>
+  </div>
   <p class="muted">Jeden profil zawodnika i jedna historia danych — także gdy gra w więcej niż jednej drużynie. Historia nie znika przy zmianie trenera, drużyny ani sezonu.</p>
 </section>
 
 <section id="faq">
   <h2>Pytania o wersję beta</h2>
+  <div class="faq-list">
   <details><summary>Dla kogo jest wersja beta?</summary><p>Dla wybranych klubów i akademii piłkarskich, które chcą prowadzić operacje i rozwój zawodników w jednym systemie i są gotowe dać informację zwrotną z codziennej pracy.</p></details>
   <details><summary>Co daje zapis na listę?</summary><p>Kolejność zgłoszeń decyduje o kolejności zaproszeń. Zapisz się jako pierwszy i otrzymaj jako pierwszy dostęp, gdy otworzymy betę dla kolejnej grupy akademii.</p></details>
   <details><summary>Czy zapis zobowiązuje do zakupu?</summary><p>Nie. Zapis to zgłoszenie zainteresowania wersją beta. Warunki udziału przedstawimy przed zaproszeniem — decyzję podejmujesz wtedy.</p></details>
   <details><summary>Czy Clubovia zastąpi nasze obecne narzędzia?</summary><p>Taki jest kierunek: CRM, finanse, szkolenie, rozwój i komunikacja z rodzicem w jednym systemie, zamiast arkuszy i komunikatorów. Zakres wdrożenia ustalamy z akademią.</p></details>
   <details><summary>Kiedy rusza beta i ile kosztuje?</summary><p>Zaproszenia wysyłamy falami, w kolejności zgłoszeń, do wybranych akademii. Warunki udziału w becie przedstawimy przed zaproszeniem — zapis na listę jest bezpłatny i do niczego nie zobowiązuje.</p></details>
   <details><summary>Co z danymi zawodników i RODO?</summary><p>Clubovia jest projektowana pod dane dzieci i młodzieży: role i uprawnienia dla dyrektora, trenera, zawodnika i rodzica oraz zgody rodziców w jednym miejscu. Szczegóły przetwarzania danych ustalamy z akademią przed wdrożeniem.</p></details>
+  </div>
 </section>
 
 <section id="beta" class="beta">
+  <div class="beta-side">
   <h2>Zapisz się jako pierwszy na listę beta</h2>
   <p>Wersja beta dla wybranych akademii. Kolejność zgłoszeń decyduje o kolejności zaproszeń — zapisz się teraz i otrzymaj dostęp jako jeden z pierwszych. Bez zobowiązania do zakupu.</p>
+  <svg class="goal" id="goal" viewBox="0 0 600 400" aria-hidden="true"><path class="net"/><path class="frame" d="M40 300V40h520v260"/><path class="ground" d="M0 300h600"/><circle class="ball" cx="300" cy="366" r="28"/></svg>
+  </div>
   <form id="signup-form" novalidate>
+    <div class="fields">
     <label>E-mail<input name="email" type="email" required autocomplete="email" placeholder="np. dyrektor@twojaakademia.pl"></label>
     <label>Nazwa klubu / akademii<input name="club" required placeholder="np. Akademia Piłkarska …"></label>
     <label>Twoja rola
@@ -138,9 +172,12 @@
     <label class="consent"><input type="checkbox" name="consent"> Zgadzam się na kontakt w sprawie wersji beta Clubovii.</label>
     <button class="btn" type="submit">Zapisz mnie jako pierwszego</button>
     <p class="form-note">Tylko kontakt w sprawie bety. Bez spamu i bez zobowiązania.</p>
-    <p class="form-msg" id="form-msg" role="status"></p>
+    </div>
+    <p class="form-msg" id="form-msg" role="status" tabindex="-1"></p>
   </form>
 </section>
+
+</main>
 
 <footer>
   <img class="logo" src="assets/logo-ciemne.svg" alt="clubovia">
@@ -150,5 +187,6 @@
 <a class="sticky-cta" href="#beta">Zapisz się na listę beta</a>
 
 <script src="app.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
