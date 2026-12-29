@@ -27,22 +27,43 @@ plans.forEach(b => b.addEventListener('click', () => {
   $$('#plan dd').forEach((d, i) => { d.textContent = tidy(PLANS[b.dataset.plan][i]); });
 }));
 
-// Wartości: kluby, definicja, zawodnik, trener, rodzic
-const VALUES = {
-  szacunek: ['Barcelona, Real Madryt, Man United, Arsenal, Juventus, Atalanta', 'Każdego traktujemy godnie: kolegę, rywala, sędziego i pracownika klubu.', 'Podaje rękę rywalowi i nie komentuje decyzji sędziego.', 'Zwraca się do dzieci po imieniu i nie krzyczy na nie.', 'Kibicuje bez obrażania rywali i sędziego.'],
-  pokora: ['Barcelona, Real Madryt, Man United, Arsenal, Atalanta', 'Znamy swoją wartość i wciąż się uczymy.', 'Słucha uwag i pomaga słabszym, także gdy jest najlepszy.', 'Pyta innych trenerów o opinię i przyznaje, czego nie wie.', 'Nie porównuje dziecka z kolegami.'],
-  zespol: ['Barcelona, Real Madryt, Juventus, Atalanta', 'Wynik drużyny jest ważniejszy niż własny popis.', 'Wraca do obrony i cieszy się z gola kolegi.', 'Nagradza asystę i pracę bez piłki.', 'Chwali całą drużynę, nie tylko swoje dziecko.'],
-  zaangazowanie: ['Barcelona, Real Madryt, Juventus, Atalanta', 'Dajemy z siebie tyle, ile dziś możemy.', 'Pracuje tak samo, gdy trener nie patrzy.', 'Jest skupiony na grupie, bez telefonu w ręku.', 'Pomaga przy turniejach i wydarzeniach klubu.'],
-  wlasna: ['To, co wyróżnia Waszą akademię', 'Dodajecie własną, jeśli nie ma jej na liście.', 'Zapisujecie, po czym poznacie ją na boisku.', 'Zapisujecie, co robi trener, żeby dać przykład.', 'Zapisujecie, jak pomaga rodzic.']
+// Ruch startuje, gdy element pojawi się na ekranie. Bez zgody na ruch wszystko stoi.
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+const onView = (el, run) => new IntersectionObserver((seen, io) => {
+  if (seen[0].isIntersecting) { io.disconnect(); run(); }
+}, { threshold: .5 }).observe(el);
+
+// Przepływ wartości: zarząd, trener, trening, zawodnik, przegląd
+const FLOWS = {
+  odwaga: ['Gramy odważnie, także po błędzie.', 'Chwali próbę, nie tylko gola.', 'Gra 4 na 4. Po stracie od razu kolejna akcja.', 'W sobotę prosił o piłkę 9 razy.', 'Z trenerem ustala kolejny krok.'],
+  szacunek: ['Każdego traktujemy godnie.', 'Mówi po imieniu i nie krzyczy.', 'Zawodnicy sami sędziują gierkę.', 'Po porażce podał rękę rywalom.', 'Drużyna ocenia, czy było to widać.'],
+  zespol: ['Drużyna jest ważniejsza niż popis.', 'Nagradza asystę i grę bez piłki.', 'Gol liczy się po pięciu podaniach.', 'Wrócił do obrony 11 razy.', 'Sztab wybiera, co ćwiczyć dalej.']
 };
-const values = $$('[data-value]'), valueInfo = document.getElementById('value-info');
-values.forEach(b => b.addEventListener('click', () => {
-  const [clubs, about, ...who] = VALUES[b.dataset.value].map(tidy);
-  press(values, b);
-  valueInfo.querySelector('h3').textContent = about;
-  valueInfo.querySelector('p').textContent = clubs;
-  valueInfo.querySelectorAll('dd').forEach((d, k) => { d.textContent = who[k]; });
+const flows = $$('[data-flow]'), flow = document.getElementById('flow');
+const runFlow = () => {
+  if (still.matches) return;
+  [...flow.children].forEach((li, i) => {
+    li.getAnimations({ subtree: true }).forEach(a => a.cancel());
+    const t = { duration: 450, delay: i * 420, easing: 'ease-out', fill: 'backwards' };
+    li.animate([{ opacity: .15 }, { opacity: 1 }], t);
+    li.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { ...t, pseudoElement: '::before' });
+  });
+};
+flows.forEach(b => b.addEventListener('click', () => {
+  press(flows, b);
+  flow.querySelectorAll('b').forEach((el, i) => { el.textContent = tidy(FLOWS[b.dataset.flow][i]); });
+  runFlow();
 }));
+onView(flow, runFlow);
+
+// Sprint: trwa 4,28 s, czyli tyle co najlepszy wynik. Wolniejsze biegi kończą przed metą
+const track = document.getElementById('track');
+const race = () => track.querySelectorAll('i').forEach(i => {
+  i.getAnimations().forEach(a => a.cancel());
+  i.animate([{ width: '14px' }, {}], { duration: 4280, easing: 'cubic-bezier(.35,.1,.75,.8)' });
+});
+document.getElementById('again').addEventListener('click', race);
+onView(track, () => { if (!still.matches) race(); });
 
 // Podgląd bez serwera (scripts/podglad.js): zapis i licznik są wyłączone
 const PREVIEW = 'podglad' in document.documentElement.dataset;
