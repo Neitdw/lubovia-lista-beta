@@ -53,6 +53,10 @@ npm run podglad:lista    # ostatnie wersje
 Potrzebny klucz Netlify w `NETLIFY_AUTH_TOKEN` albo ścieżka do pliku z kluczem
 w `NETLIFY_AUTH_TOKEN_FILE`. Klucza nie dodawaj do repozytorium.
 
+Po wgraniu sprawdź: strona otwiera się na komputerze i telefonie, przyciski w Wartościach
+i Modułach działają, formularz pokazuje komunikat o podglądzie. Jeśli coś nie działa,
+od razu `npm run podglad:cofnij`, a poprawki potem.
+
 ## Struktura
 
 - `server.js` — serwer HTTP bez frameworka: pliki statyczne, API zapisów, widok admina.
