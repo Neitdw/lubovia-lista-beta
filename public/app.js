@@ -28,6 +28,36 @@ tabs.forEach((t, i) => {
 });
 showView('dyrektor');
 
+// Second Coach: przykładowa odpowiedź w trzech wariantach
+const PLANS = [
+  ['Rywal zostawia wolne miejsce za prawym obrońcą.', 'Szybkie przejście do ataku.', 'Skrzydłowy z drugiego zespołu.', 'Mniej zabezpieczenia po stracie piłki.'],
+  ['Rywal broni szeroko i zostawia miejsce między liniami.', 'Gra na małej przestrzeni i podania prostopadłe.', 'Rozgrywający z juniorów.', 'Strata w środku otwiera kontrę.'],
+  ['Rywal skupia obronę po stronie piłki.', 'Przerzuty i wejścia z drugiej linii.', 'Boczny obrońca z drugiego zespołu.', 'Mało danych: tylko dwa mecze rywala.']
+];
+const press = (all, on) => all.forEach(b => b.setAttribute('aria-pressed', b === on));
+const plans = [...document.querySelectorAll('[data-plan]')];
+function showPlan(b) {
+  press(plans, b);
+  document.getElementById('routes').dataset.on = b.dataset.plan;
+  document.getElementById('plan').innerHTML = ['Dlaczego', 'Trening', 'Kadra', 'Ryzyko'].map((k, i) => `<div><dt>${k}</dt><dd>${PLANS[b.dataset.plan][i]}</dd></div>`).join('');
+}
+plans.forEach(b => b.addEventListener('click', () => showPlan(b)));
+showPlan(plans[0]);
+
+// Moduły: na telefonie opis pojawia się pod klikniętym rzędem
+const modules = [...document.querySelectorAll('.modules button')], info = document.getElementById('module-info');
+modules.forEach((b, i) => {
+  const row = Math.floor(i / 2) * 2;
+  b.parentElement.style.order = row;
+  b.addEventListener('click', () => {
+    press(modules, b);
+    info.style.order = row + 1;
+    info.querySelector('h3').textContent = b.textContent;
+    info.querySelector('p').textContent = b.dataset.about;
+  });
+});
+info.style.order = 1;
+
 async function refreshCount() {
   try {
     const r = await fetch('/api/signups/count');
@@ -55,9 +85,8 @@ document.getElementById('signup-form').addEventListener('submit', async e => {
       ? `Ten e-mail jest już na liście beta. Twoja pozycja: #${data.position}.`
       : `Zapisany. Witaj na liście beta — Twoja pozycja: #${data.position}. Odezwiemy się z zaproszeniem jako do jednego z pierwszych.`;
     f.classList.add('done');
-    document.dispatchEvent(new Event('clubovia:goal'));
     msg.focus({ preventScroll: true });
-    document.getElementById('goal').scrollIntoView({ block: 'center' });
+    f.scrollIntoView({ block: 'center' });
     f.reset(); refreshCount();
   } catch { msg.classList.add('error'); msg.textContent = 'Brak połączenia z serwerem. Spróbuj ponownie za chwilę.'; }
   finally { send.disabled = false; }

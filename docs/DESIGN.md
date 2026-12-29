@@ -3,7 +3,8 @@
 ## Założenia
 
 - **Cel strony:** pozyskanie kontaktu do trenerów i osób decyzyjnych w akademiach, głównie piłkarskich. Jedyna akcja to zapis na listę beta.
-- **Zakres:** tylko wygląd. Teksty, formularz, API i panel admina bez zmian.
+- **Zakres:** wygląd oraz, po uwagach z drugiej rundy, krótsze teksty w sekcjach Problem, Second Coach, Moduły, Pytania i Zapis. API, pola formularza i panel admina bez zmian.
+- **Do potwierdzenia:** trzy warianty w sekcji Second Coach to przykład, a podpisy 14 modułów powstały na podstawie tekstów strony.
 - **Zachowane z marki:** czerń `#141414`, żółć `#F5C518`, jasne tło `#F4F4F2`, logo S8.
 - **Zmienione:** kroje Outfit i Inter zastąpił jeden krój Archivo (licencja OFL, pliki w repozytorium, bez zapytań do Google Fonts).
 - **Niepotwierdzone:** brak zdjęć, opinii i liczb klientów, więc strona ich nie udaje.
@@ -12,7 +13,7 @@
 
 Rozważone kierunki:
 
-1. **Cała strona to jedno boisko** (wybrany): początek meczu na górze, bramka przy formularzu. Mówi językiem trenera i pokazuje, jak osobne sprawy akademii łączą się w jeden układ.
+1. **Cała strona to jedno boisko** (wybrany): boisko wraca w starcie, filarach, Second Coach i modułach. Mówi językiem trenera i pokazuje, jak osobne sprawy akademii łączą się w jeden układ.
 2. **Plakat meczowy i numery z koszulek:** mocny, ale nie tłumaczy produktu. Został z niego pasek z koszulkami.
 3. **Fotografia z treningów:** odrzucona, bo brak własnych zdjęć, a na zdjęciach byłyby dzieci.
 
@@ -23,23 +24,23 @@ Rozważone kierunki:
 | Start | żółte | duży nagłówek, boisko widoczne pod spodem |
 | Widok dyrektora | czarne | kamera przechodzi z trybuny do widoku z góry, piłka łączy 4 obszary |
 | Liczby | jasne | koszulki na wieszaku: 5, 14, 4, 1 |
-| Problem | jasne | ustawienie drużyny rozjeżdża się przy przewijaniu |
+| Problem | jasne | brak, trzy problemy po jednym zdaniu |
 | Pięć filarów | czarne | 11 punktów zmienia ustawienie dla każdego filaru |
-| Cztery widoki | jasne | duże nazwy ról i żółty panel |
-| Second Coach, PGS | czarne | trzy warianty zagrania, pierścień 7 dni |
-| 14 modułów | żółte | moduły rozstawione na boisku |
-| Pytania | jasne | prosta lista |
-| Zapis | czarne | piłka zbliża się do bramki z każdym wymaganym polem, zapis to gol |
+| Cztery widoki | jasne | rząd małych zakładek i żółty panel |
+| Second Coach, PGS | czarne | klikalny przykład: pytanie trenera i trzy warianty z uzasadnieniem; pasek 7 dni |
+| 14 modułów | żółte | klikalne moduły na boisku, krótki opis w panelu obok |
+| Pytania | jasne | dwie kolumny zwijanych pytań |
+| Zapis | czarne | brak, trzy korzyści i krótki formularz; pola opcjonalne są zwinięte |
 
 ## Zasady
 
 - Grafika opiera się na liniach boiska, punktach i piłce. Bez ozdobnych kart, cieni i gradientów.
 - Ruch zależy od przewijania i działa tylko, gdy scena jest widoczna. Teksty są widoczne także bez JavaScriptu.
 - Przy systemowym ograniczeniu ruchu animacje są wyłączone.
-- Na telefonie (do 860 px) boisko z modułami jest pionowe, a przycisk zapisu trzyma się dołu ekranu.
+- Na telefonie i tablecie (do 1240 px) moduły są siatką w dwóch kolumnach z opisem pod klikniętym rzędem. Na telefonie (do 860 px) przycisk zapisu trzyma się dołu ekranu.
 
 ## Sprawdzone 2026-12-29
 
-W przeglądarce opartej na Chromium: szerokości 1440, 390 i 320 px bez poziomego przewijania, zakładki myszą i strzałkami, błąd formularza, poprawny zapis z animacją, ograniczony ruch. Duplikat e-maila sprawdzony na poziomie API.
+W przeglądarce opartej na Chromium: szerokości 1440, 900, 390 i 320 px bez poziomego przewijania, zakładki myszą i strzałkami, błąd formularza, poprawny zapis, duplikat e-maila, wszystkie moduły i warianty Second Coach, ograniczony ruch.
 
 Niesprawdzone: Safari, Firefox, fizyczne telefony, czytniki ekranu, wpływ na liczbę zapisów.

@@ -107,29 +107,8 @@
     });
   });
 
-  /* ---------- Problem: ustawienie rozjeżdża się wraz z przewijaniem ---------- */
   const TEAM = [[.5, .92], [.14, .7], [.38, .76], [.62, .76], [.86, .7], [.27, .49], [.5, .55], [.73, .49], [.17, .22], [.5, .15], [.83, .22]];
   const LINKS = [[0, 2], [0, 3], [1, 2], [2, 3], [3, 4], [1, 5], [2, 6], [3, 6], [4, 7], [5, 6], [6, 7], [5, 8], [6, 9], [7, 10], [8, 9], [9, 10]];
-  const LOST = [[.03, .3], [.2, .95], [.15, .1], [.47, .88], [.72, .97], [.33, .42], [.41, .06], [.95, .8], [.62, .3], [.8, .12], [.985, .36]];
-  const drift = $('drift');
-  scene(drift, time => {
-    const [c, w, h] = fit(drift), r = clamp(w / 90, 7, 15), box = drift.getBoundingClientRect();
-    const p = calm.matches ? .85 : smooth(clamp((innerHeight * .58 - box.top) / (innerHeight * .5)));
-    const pts = TEAM.map((a, i) => {
-      const wob = calm.matches ? 0 : p * 5;
-      return [r + (w - 2 * r) * lerp(1 - a[1], LOST[i][0], p) + Math.sin(time * .7 + i * 2) * wob, r + (h - 2 * r) * lerp(a[0], LOST[i][1], p) + Math.cos(time * .6 + i) * wob];
-    });
-    c.strokeStyle = BLACK; c.lineWidth = 2;
-    // Podania przestają docierać: linia urywa się w połowie drogi
-    LINKS.forEach(([a, b], i) => {
-      const reach = lerp(1, i % 3 ? 0 : .42, p); if (reach < .02) return;
-      c.setLineDash(p > .15 ? [7, 7] : []);
-      c.beginPath(); c.moveTo(...pts[a]); c.lineTo(lerp(pts[a][0], pts[b][0], reach), lerp(pts[a][1], pts[b][1], reach)); c.stroke();
-    });
-    c.setLineDash([]);
-    pts.forEach(q => dot(c, ...q, r, BLACK));
-  });
-
   /* ---------- Filary: ta sama jedenastka przyjmuje pięć ustawień ---------- */
   const board = $('board'), list = document.querySelector('.pillars'), articles = [...list.children];
   const chain = Array.from({ length: 10 }, (_, i) => [i, i + 1]);
@@ -179,51 +158,6 @@
     });
     c.globalAlpha = 1;
     men.forEach(q => dot(c, X(q.x), Y(q.y), R * q.r, YELLOW));
-  });
-
-  /* ---------- Warianty A/B/C i rozstawienie 14 modułów ---------- */
-  const routes = $('routes');
-  scene(routes, () => {
-    const p = calm.matches ? 1 : clamp((innerHeight * .92 - routes.getBoundingClientRect().top) / (innerHeight * .55));
-    routes.style.setProperty('--draw', p); routes.style.setProperty('--end', clamp((p - .85) / .15));
-  });
-  const squad = $('squad');
-  [...squad.querySelectorAll('li')].forEach((li, i) => {
-    li.style.setProperty('--mx', i % 2 ? 75 : 25); li.style.setProperty('--my', 6 + Math.floor(i / 2) * 14.3);
-  });
-  scene(squad, () => {
-    const b = squad.getBoundingClientRect(), p = calm.matches ? 1 : clamp((innerHeight * .95 - b.top) / (innerHeight * .62));
-    squad.style.setProperty('--k', (.82 * (1 - smooth(p))).toFixed(4));
-  });
-
-  /* ---------- Bramka: piłka zbliża się z każdym wymaganym polem ---------- */
-  const goal = $('goal'), net = goal.querySelector('.net'), ball = goal.querySelector('.ball'), form = $('signup-form');
-  let filled = 0, shot = 0, at = 0;
-  const count = () => { filled = [form.email.value && form.email.validity.valid, form.club.value.trim(), form.role.value, form.consent.checked].filter(Boolean).length; wake(); };
-  form.addEventListener('input', count); form.addEventListener('change', count);
-  document.addEventListener('clubovia:goal', () => { shot = performance.now() / 1000; wake(); });
-  function weave(push) {
-    const at = (x, y) => { const d = Math.exp(-((x - 440) ** 2 + (y - 125) ** 2) / 9000) * push; return `${(x + d * 16).toFixed(1)} ${(y - d * 26).toFixed(1)}`; };
-    let d = '';
-    for (let x = 60; x < 560; x += 25) for (let y = 40, m = 'M'; y <= 300; y += 20, m = 'L') d += m + at(x, y);
-    for (let y = 60; y < 300; y += 20) for (let x = 40, m = 'M'; x <= 560; x += 20, m = 'L') d += m + at(x, y);
-    net.setAttribute('d', d);
-  }
-  weave(0);
-  let woven = 0;
-  scene(goal, (time, dt) => {
-    at = calm.matches ? filled : lerp(at, filled, 1 - Math.exp(-dt * 7));
-    let x = 300, y = 366 - at * 13, r = 28 - at * 2.2, push = 0;
-    if (shot) {
-      const t = calm.matches ? 9 : time - shot, fly = clamp(t / .5), q = 1 - (1 - fly) ** 2;
-      x = lerp(300, 440, q); y = lerp(314, 125, q); r = lerp(19, 13, q);
-      if (fly === 1) {
-        const a = t - .5; push = Math.exp(-a * 2.4) * Math.cos(a * 9);
-        const drop = clamp((a - .25) / .55); y = lerp(125, 287, drop * drop);
-      }
-    }
-    ball.setAttribute('cx', x); ball.setAttribute('cy', y); ball.setAttribute('r', r);
-    if (Math.abs(push - woven) > .002) { weave(push); woven = push; }
   });
 
   /* ---------- Przycisk na telefonie: tylko gdy nie widać innego wezwania ---------- */
