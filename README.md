@@ -4,9 +4,7 @@ Strona reklamowa aplikacji **Clubovia** (clubovia.club) — systemu budowania to
 i ciągłego rozwoju całej akademii piłkarskiej — z zapisem na listę beta dla wybranych
 akademii. Zapisz się jako pierwszy na listę i otrzymaj jako pierwszy dostęp.
 
-Treść oparta na wizji Academy OS v5: 5 filarów (tożsamość i zarządzanie, szkolenie
-i mecze, rozwój zawodnika, trenerzy i specjaliści, dane/AI/doskonalenie), widoki
-Dyrektor/Trener/Zawodnik/Rodzic, Second Coach, Performance Game System™ i 14 modułów.
+Strona opowiada historię jednego przykładowego zawodnika w 7 scenach. Opis koncepcji i zasad: `docs/DESIGN.md`.
 Design system właściciela: czerń `#141414`, żółć `#F5C518`, jasne tło `#F4F4F2`,
 krój Archivo (lokalnie, w `public/assets/fonts/`), motyw „CODZIENNIE +1%", prawdziwe logo S8 (SVG w `public/assets/`).
 
@@ -54,8 +52,8 @@ npm run podglad:lista    # ostatnie wersje
 Potrzebny klucz Netlify w `NETLIFY_AUTH_TOKEN` albo ścieżka do pliku z kluczem
 w `NETLIFY_AUTH_TOKEN_FILE`. Klucza nie dodawaj do repozytorium.
 
-Po wgraniu sprawdź: strona otwiera się na komputerze i telefonie, przyciski w Wartościach
-i Modułach działają, formularz pokazuje komunikat o podglądzie. Jeśli coś nie działa,
+Po wgraniu sprawdź: strona otwiera się na komputerze i telefonie, przyciski w Treningu mentalnym,
+Second Coach i Wartościach działają, formularz pokazuje komunikat o podglądzie. Jeśli coś nie działa,
 od razu `npm run podglad:cofnij`, a poprawki potem.
 
 ## Struktura
