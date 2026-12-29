@@ -5,6 +5,7 @@ Gałąź porównawcza. Zatwierdzona wersja jest na `redesign/nowa-szata-graficzn
 - **Pomysł:** najpierw emocja, potem system. Stronę prowadzą zdjęcia zawodników, drużyny, trenerki i rodzica. Widoczny tekst skrócony z około 770 do około 430 słów.
 - **Przebieg:** start (tunel), problem, trening mentalny, widok dyrektora, trener i rodzic, wartości, Second Coach, pytania, zapis.
 - **Trening mentalny:** samoświadomość, samorozwój, nawyki, flow i odroczona gratyfikacja. Każdy temat ma zdjęcie, prosty rysunek i dwa krótkie zdania.
+- **Zbuduj nawyk:** klikalny przykład od Prototype Buildera pod treningiem mentalnym: moment meczu, reakcja, pętla nawyku i 7 dni. Nic nie zapisuje.
 - **Usunięte względem wersji zatwierdzonej:** pasek z koszulkami, pięć filarów, cztery widoki, boisko z modułami (lista 14 modułów jest w pytaniach), pasek PGS.
 - **Zdjęcia:** wygenerowane przez AI, postacie są fikcyjne, bez herbów i znaków marek. Informacja o tym jest w stopce. Docelowo najlepiej zastąpić je zdjęciami z prawdziwej akademii, za zgodą zawodników i rodziców.
 - **Do potwierdzenia:** „dywersyfikacja odroczona” z notatki właściciela przyjęta jako „odroczona gratyfikacja”; treść opisów treningu mentalnego.

@@ -79,6 +79,30 @@ h1{font-size:clamp(46px,min(6.7vw,13.5vh),128px);font-weight:820;line-height:.94
 .topics>div{padding:0 0 22px}
 .topics>div p+p{margin-top:8px;color:var(--soft-dark)}
 
+/* Ćwiczenie „Zbuduj nawyk” */
+.nawyk{padding:0;background:var(--black);color:var(--white);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.nawyk-pitch{background:var(--yellow);display:grid;place-items:center;padding:clamp(24px,4vw,64px)}
+.nawyk svg{width:100%;max-width:860px;fill:none;stroke:var(--black);stroke-width:2}
+.nawyk svg text{fill:var(--yellow);stroke:none;font-size:16px;font-weight:720;text-anchor:middle}
+.nawyk-lines{opacity:.4}
+.nawyk-text{padding:clamp(40px,4.6vw,76px) var(--pad) clamp(40px,4.6vw,76px) clamp(24px,3vw,52px);min-height:620px;display:flex;flex-direction:column;justify-content:center}
+.nawyk-tag{color:var(--soft-dark)}
+.nawyk h3{font-size:clamp(34px,3.4vw,54px);font-weight:780;line-height:1.02;margin:8px 0 18px}
+.nawyk h3:focus{outline:0;box-shadow:none}
+.nawyk-ask{font-size:19px;font-weight:600;margin-bottom:16px}
+.nawyk button{font:inherit;font-size:clamp(19px,1.5vw,23px);font-weight:700;line-height:1.2;width:100%;min-height:54px;padding:12px 8px;display:flex;align-items:center;justify-content:space-between;text-align:left;color:inherit;background:none;border:0;border-top:1.5px solid var(--line-dark);cursor:pointer}
+.nawyk button::after{content:"→";color:var(--yellow)}
+.nawyk button:hover,.nawyk button[aria-pressed=true]{background:var(--yellow);color:var(--black)}
+.nawyk button:hover::after{color:inherit}
+.nawyk button:focus-visible{outline-color:var(--white);box-shadow:none;position:relative;z-index:1}
+.nawyk dl{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;font-size:19px;font-weight:600}
+.nawyk dt{color:var(--yellow)}
+.nawyk dd{margin:0}
+.nawyk-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:24px 0}
+.nawyk-week button{justify-content:center;padding:0;min-height:48px;border:1.5px solid #8a8a84}
+.nawyk-week button::after{display:none}
+@media(max-width:860px){.nawyk{grid-template-columns:minmax(0,1fr)}.nawyk-pitch{padding:24px 20px}.nawyk-text{padding:36px var(--pad) 48px;min-height:470px;justify-content:flex-start}}
+
 /* 5. Ludzie */
 .people{padding:0;display:grid;grid-template-columns:1.2fr 1fr;background:var(--black);color:var(--white)}
 .people figure{display:flex;flex-direction:column}
