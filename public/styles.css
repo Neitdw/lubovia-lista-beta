@@ -288,7 +288,8 @@ footer{background:var(--black);color:var(--soft-dark);padding:34px var(--pad);di
   .value-info h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .value-info dl{margin-top:14px}
   .value-info dl div{grid-template-columns:84px 1fr;gap:12px;padding:11px 0}
-  .values-src a{display:inline-block;padding:4px 0}
+  .values-src{line-height:2}
+  .values-src a{padding:5px 0}
   .tabs{gap:0;justify-content:space-between}
   .tab{font-size:17px;min-height:48px}
   .view-panel{display:block;margin:0 calc(var(--pad)*-1);padding:26px var(--pad)}
