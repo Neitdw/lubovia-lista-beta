@@ -123,7 +123,7 @@ table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:8px 8px 
 .values{position:relative;isolation:isolate;justify-content:flex-end}.values h2{max-width:700px}
 .values .bg{object-position:50% 20%;filter:brightness(.8)}
 .values:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0d0e0d,#0d0e0d00 18%,#0d0e0dcc 48%,#0d0e0d 80%)}
-.clubs{margin-top:26px}.clubs>div{display:grid;grid-template-columns:230px 1fr auto;gap:24px;align-items:center;border-top:1px solid #f4f4f22e;padding:12px 0;font-size:18px}.clubs dt{font-weight:600}.clubs dt a{text-decoration-color:#f4f4f266;text-underline-offset:4px;text-decoration-thickness:1px}.clubs dd{color:#dcdcd7}
+.clubs{margin-top:26px}.clubs>div{display:grid;grid-template-columns:230px 1fr auto;gap:24px;align-items:center;border-top:1px solid #f4f4f22e;padding:12px 0;font-size:18px}.clubs dt{font-weight:600}.clubs dd{color:#dcdcd7}
 .clubs .yours{border-top:3px solid var(--yellow);padding-top:18px}.yours dt{font-size:22px}
 .src-note{font-size:14px;color:#a7a9a3;margin-top:4px}
 

@@ -34,10 +34,18 @@ Podstawa: dokument „Academy OS, pełna wizja v5.0”. Każda scena mieści si�
 - Ruch: wykres rysuje się raz, oceny rozchodzą się przy przewijaniu, wartość przechodzi przez pięć kroków, a sprint trwa 4,28 s. Przy ograniczeniu ruchu wszystko stoi.
 - Bez JavaScriptu wszystkie tematy treningu mentalnego są widoczne jeden pod drugim.
 
+## Nazwy klubów
+
+Właściciel zgodził się 29 grudnia 2026 na nazwy klubów, bez linków do ich stron. Wartości sprawdzone tego dnia, nazwy uproszczone. Źródła:
+
+- Barcelona: https://www.fcbarcelona.com/en/card/1602330/values
+- Real Madryt: https://www.realmadrid.com/en-US/the-club/values
+- Juventus Academy: https://www.juventus.com/it/academy/filosofia
+- Atalanta: https://www.atalanta.it/news/inaugurata-ufficialmente-laccademia-favini
+
 ## Do potwierdzenia przez właściciela
 
 - Treść treningu mentalnego i to, że „dywersyfikacja odroczona” z notatki oznacza odroczoną gratyfikację.
-- Użycie nazw klubów na stronie sprzedażowej. Wartości sprawdzone 29 grudnia 2026 na oficjalnych stronach, nazwy uproszczone.
 - Zakres pomocy w ustalaniu wartości.
 - Zakres pierwszej wersji. Według dokumentu Second Coach i płatności online są w drugim etapie, i tak mówi strona.
 
