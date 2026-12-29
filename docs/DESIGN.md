@@ -1,3 +1,17 @@
+# Wersja próbna `test/emocje`: mniej tekstu, więcej zdjęć
+
+Gałąź porównawcza. Zatwierdzona wersja jest na `redesign/nowa-szata-graficzna`, a jej opis poniżej, od nagłówka „Clubovia: nowa szata graficzna”.
+
+- **Pomysł:** najpierw emocja, potem system. Stronę prowadzą zdjęcia zawodników, drużyny, trenerki i rodzica. Widoczny tekst skrócony z około 770 do około 430 słów.
+- **Przebieg:** start (tunel), problem, trening mentalny, widok dyrektora, trener i rodzic, wartości, Second Coach, pytania, zapis.
+- **Trening mentalny:** samoświadomość, samorozwój, nawyki, flow i odroczona gratyfikacja. Każdy temat ma zdjęcie, prosty rysunek i dwa krótkie zdania.
+- **Usunięte względem wersji zatwierdzonej:** pasek z koszulkami, pięć filarów, cztery widoki, boisko z modułami (lista 14 modułów jest w pytaniach), pasek PGS.
+- **Zdjęcia:** wygenerowane przez AI, postacie są fikcyjne, bez herbów i znaków marek. Informacja o tym jest w stopce. Docelowo najlepiej zastąpić je zdjęciami z prawdziwej akademii, za zgodą zawodników i rodziców.
+- **Do potwierdzenia:** „dywersyfikacja odroczona” z notatki właściciela przyjęta jako „odroczona gratyfikacja”; treść opisów treningu mentalnego.
+- **Sprawdzone 2026-12-29 (Chromium):** 1920, 1440, 390 i 320 px, brak poziomego przewijania na 1920, 390 i 320 px, tematy myszą i klawiaturą, wartości, warianty Second Coach, zapis, pusty formularz i duplikat, ograniczony ruch. Niesprawdzone: Safari, Firefox, fizyczne telefony, czytniki ekranu, wpływ na liczbę zapisów.
+
+---
+
 # Clubovia: nowa szata graficzna
 
 ## Założenia

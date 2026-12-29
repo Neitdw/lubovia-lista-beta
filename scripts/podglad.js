@@ -1,5 +1,6 @@
 // Podgląd strony na Netlify, bez zależności (Node >= 18 i systemowy `zip`).
 //   npm run podglad                 wgrywa bieżącą wersję z katalogu public/
+//   npm run podglad:test            wgrywa wersję próbną pod osobny link, główny adres bez zmian
 //   npm run podglad:cofnij          przywraca poprzednią wersję (albo wskazaną: -- ID)
 //   npm run podglad:lista           pokazuje ostatnie wersje
 //   node scripts/podglad.js buduj KATALOG   tylko przygotowuje pliki, nic nie wysyła
@@ -39,10 +40,10 @@ async function api(method, url, body, type) {
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim();
 async function versions() {
   const [site, all] = await Promise.all([api('GET', `/sites/${SITE}`), api('GET', `/sites/${SITE}/deploys?per_page=30`)]);
-  return { live: site.published_deploy?.id, list: all.filter(d => d.state === 'ready' && d.context === 'production') };
+  return { live: site.published_deploy?.id, list: all.filter(d => d.state === 'ready' && d.context === 'production' && (d.id === site.published_deploy?.id || d.published_at)) };
 }
 
-async function deploy() {
+async function deploy(draft) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'clubovia-podglad-'));
   try {
     const dir = path.join(tmp, 'strona'), zip = path.join(tmp, 'strona.zip');
@@ -50,12 +51,13 @@ async function deploy() {
     execFileSync('zip', ['-qr', zip, '.'], { cwd: dir });
     const { live } = await versions();
     const title = `${git('rev-parse', '--short', 'HEAD')}${git('status', '--porcelain') ? ' + niezapisane zmiany' : ''} ${git('log', '-1', '--format=%s')}`;
-    let d = await api('POST', `/sites/${SITE}/deploys?title=${encodeURIComponent(title)}`, fs.readFileSync(zip), 'application/zip');
+    let d = await api('POST', `/sites/${SITE}/deploys?title=${encodeURIComponent(title)}${draft ? '&draft=true' : ''}`, fs.readFileSync(zip), 'application/zip');
     for (let i = 0; d.state !== 'ready'; i++) {
       if (d.state === 'error' || i >= 60) throw new Error(`Wgrywanie nie powiodło się: ${d.error_message || d.state}. Poprzednia wersja nadal działa.`);
       await new Promise(r => setTimeout(r, 1000));
       d = await api('GET', `/deploys/${d.id}`);
     }
+    if (draft) return console.log(`Wersja próbna: ${d.deploy_ssl_url}\nWersja: ${d.id} (${title})\nGłówny adres bez zmian: https://${SITE}`);
     console.log(`Gotowe: https://${SITE}\nWersja: ${d.id} (${title})\nPoprzednia: ${live || 'brak'}. Powrót: npm run podglad:cofnij`);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
@@ -72,5 +74,5 @@ async function show() {
 }
 
 const [cmd = 'wgraj', arg] = process.argv.slice(2);
-const run = { wgraj: deploy, cofnij: () => rollback(arg), lista: show, buduj: () => { if (!arg) throw new Error('Podaj katalog docelowy.'); build(path.resolve(arg)); } }[cmd];
+const run = { wgraj: () => deploy(false), test: () => deploy(true), cofnij: () => rollback(arg), lista: show, buduj: () => { if (!arg) throw new Error('Podaj katalog docelowy.'); build(path.resolve(arg)); } }[cmd];
 Promise.resolve().then(() => { if (!run) throw new Error(`Nieznane polecenie: ${cmd}`); return run(); }).catch(e => { console.error(e.message); process.exitCode = 1; });

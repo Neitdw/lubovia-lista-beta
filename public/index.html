@@ -13,6 +13,8 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#141414">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/foto/tunel.webp" media="(min-width:861px)">
+<link rel="preload" as="image" href="assets/foto/tunel-tel.webp" media="(max-width:860px)">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -28,14 +30,44 @@
 
 <main id="tresc">
 <section class="hero">
-  <p class="kicker">WERSJA BETA DLA WYBRANYCH AKADEMII · CODZIENNIE +1%</p>
-  <h1>Cała akademia<br>w jednym systemie.<br><span class="step">Rozwój codziennie <span class="up">+1%.</span></span></h1>
-  <div class="hero-row">
-    <p class="lead">Clubovia łączy administrację, finanse, szkolenie i rozwój zawodnika w jednym miejscu — zamiast Excela, WhatsAppa i pięciu osobnych narzędzi. Dyrektor, trener, zawodnik i rodzic pracują na tych samych danych.</p>
-    <div class="hero-action">
-      <a class="btn btn-dark" href="#beta">Zapisz się jako pierwszy na listę beta</a>
-      <p class="count" id="count"></p>
-      <p class="microtrust">Zapis zajmuje mniej niż minutę · Bez zobowiązania do zakupu · Zaproszenia w kolejności zgłoszeń</p>
+  <picture>
+    <source media="(max-width:860px)" srcset="assets/foto/tunel-tel.webp" width="900" height="1248">
+    <img src="assets/foto/tunel.webp" width="2000" height="1125" alt="Młody piłkarz wychodzi z tunelu na boisko, za nim idzie drużyna" fetchpriority="high">
+  </picture>
+  <div class="hero-text">
+    <h1>Mecz zaczyna się w&nbsp;głowie.</h1>
+    <p class="lead">Clubovia łączy trening mentalny, szkolenie i&nbsp;organizację akademii w&nbsp;jednym systemie.</p>
+    <a class="btn" href="#beta">Zapisz się na listę beta</a>
+    <p class="count" id="count"></p>
+  </div>
+</section>
+
+<section class="problem">
+  <h2>Akademia rośnie. System pracy nie nadąża.</h2>
+  <p>Składki w&nbsp;arkuszu. Obecności na kartce. Obserwacje w&nbsp;głowie trenera.</p>
+</section>
+
+<section class="mental" id="mental" data-on="0">
+  <div class="mental-photos">
+    <figure><img src="assets/foto/samoswiadomosc.webp" width="1248" height="832" loading="lazy" alt="Zawodnik siedzi w szatni z zamkniętymi oczami"><svg viewBox="0 0 240 176" aria-hidden="true"><circle cx="78" cy="88" r="62"/><circle class="y" cx="162" cy="88" r="62"/><text x="58" y="94">Ja</text><text x="180" y="94">Trener</text></svg></figure>
+    <figure hidden><img src="assets/foto/samorozwoj.webp" width="1248" height="832" loading="lazy" alt="Zawodnik po treningu zapisuje cel w notesie"><svg viewBox="0 0 240 176" aria-hidden="true"><path class="y" d="M16 150h42v-32h42V86h42V54h42V22h40"/><text x="62" y="40">+1%</text></svg></figure>
+    <figure hidden><img src="assets/foto/nawyki.webp" width="1248" height="832" loading="lazy" alt="Zawodnik wiąże buty na oszronionym boisku o świcie"><svg viewBox="0 0 240 176" aria-hidden="true"><path class="y" d="M156 46A60 60 0 0 1 180 112M140 150a60 60 0 0 1-40 0M60 112A60 60 0 0 1 84 46"/><path class="fill" d="m170 108 20 4-15 14zM106 138l-2 20-17-13zM76 38l20 2-10 17z"/><text x="120" y="30">Sygnał</text><text x="194" y="150">Reakcja</text><text x="44" y="150">Nagroda</text></svg></figure>
+    <figure hidden><img src="assets/foto/flow.webp" width="1248" height="832" loading="lazy" alt="Zawodnik biegnie z piłką, tło jest rozmyte"><svg viewBox="0 0 240 176" aria-hidden="true"><path d="M20 12v144h206"/><path class="fill" d="M22 154 190 16h34v22L62 154z"/><text class="b" x="0" y="0" transform="translate(132 96) rotate(-39)">Flow</text><text x="66" y="42">Stres</text><text x="190" y="134">Nuda</text></svg></figure>
+    <figure hidden><img src="assets/foto/nagroda.webp" width="1248" height="832" loading="lazy" alt="Zawodnik zostaje sam na boisku w deszczu, koledzy schodzą do szatni"><svg viewBox="0 0 240 176" aria-hidden="true"><path d="M24 138h44"/><circle cx="78" cy="138" r="7"/><path class="y" d="M24 138C40 40 110 30 174 48"/><circle class="fill" cx="194" cy="52" r="20"/><text x="78" y="166">Dziś</text><text x="194" y="98">Cel</text></svg></figure>
+  </div>
+  <div class="mental-text">
+    <h2>Trenujemy też głowę</h2>
+    <div class="topics">
+      <h3><button type="button" aria-expanded="true" aria-controls="t0">Samoświadomość</button></h3>
+      <div id="t0"><p class="say">Wiem, co czuję i&nbsp;jak to zmienia moją grę.</p><p>Zawodnik ocenia siebie, a&nbsp;potem porównuje to z&nbsp;oceną trenera.</p></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="t1">Samorozwój</button></h3>
+      <div id="t1" hidden><p class="say">Wiem, nad czym pracuję i&nbsp;po co.</p><p>Jeden cel na tydzień: zapisany, a&nbsp;potem sprawdzony.</p></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="t2">Nawyki</button></h3>
+      <div id="t2" hidden><p class="say">Małe działanie, które z&nbsp;czasem robię bez namysłu.</p><p>Sygnał, reakcja, nagroda. Jeden nawyk przez 7&nbsp;dni.</p></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="t3">Flow</button></h3>
+      <div id="t3" hidden><p class="say">Pełne skupienie. Nic innego nie istnieje.</p><p>Trener dobiera wyzwanie: trudne, ale w&nbsp;zasięgu zawodnika.</p></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="t4">Odroczona gratyfikacja</button></h3>
+      <div id="t4" hidden><p class="say">Odpuszczam przyjemność teraz, bo chcę czegoś większego później.</p><p>Zawodnik wybiera cel na sezon i&nbsp;codziennie robi coś dla niego.</p></div>
     </div>
   </div>
 </section>
@@ -53,95 +85,37 @@
   </div>
 </section>
 
-<section class="kit" aria-label="Clubovia w liczbach">
-  <ul class="rail" id="rail">
-    <li><div class="shirt"><svg viewBox="0 -44 200 250" aria-hidden="true"><path class="hanger" d="M100 -44v20M100 -24q-12 14 -46 46M100 -24q12 14 46 46"/><path class="cloth" d="M70 16 28 34 3 90l36 15 9-19v114h104V86l9 19 36-15-25-56-42-18c-9 17-51 17-60 0Z"/><path class="trim" d="M3 90l36 15M197 90l-36 15M70 16c9 17 51 17 60 0"/></svg><strong>5</strong></div><span>filarów systemu</span></li>
-    <li><div class="shirt"><svg viewBox="0 -44 200 250" aria-hidden="true"><path class="hanger" d="M100 -44v20M100 -24q-12 14 -46 46M100 -24q12 14 46 46"/><path class="cloth" d="M70 16 28 34 3 90l36 15 9-19v114h104V86l9 19 36-15-25-56-42-18c-9 17-51 17-60 0Z"/><path class="trim" d="M3 90l36 15M197 90l-36 15M70 16c9 17 51 17 60 0"/></svg><strong>14</strong></div><span>modułów ekosystemu</span></li>
-    <li><div class="shirt"><svg viewBox="0 -44 200 250" aria-hidden="true"><path class="hanger" d="M100 -44v20M100 -24q-12 14 -46 46M100 -24q12 14 46 46"/><path class="cloth" d="M70 16 28 34 3 90l36 15 9-19v114h104V86l9 19 36-15-25-56-42-18c-9 17-51 17-60 0Z"/><path class="trim" d="M3 90l36 15M197 90l-36 15M70 16c9 17 51 17 60 0"/></svg><strong>4</strong></div><span>widoki: dyrektor, trener, zawodnik, rodzic</span></li>
-    <li><div class="shirt"><svg viewBox="0 -44 200 250" aria-hidden="true"><path class="hanger" d="M100 -44v20M100 -24q-12 14 -46 46M100 -24q12 14 46 46"/><path class="cloth" d="M70 16 28 34 3 90l36 15 9-19v114h104V86l9 19 36-15-25-56-42-18c-9 17-51 17-60 0Z"/><path class="trim" d="M3 90l36 15M197 90l-36 15M70 16c9 17 51 17 60 0"/></svg><strong>1</strong></div><span>profil i historia zawodnika</span></li>
-  </ul>
-</section>
-
-<section class="problem">
-  <div>
-    <h2>Akademia rośnie. System pracy nie nadąża.</h2>
-    <p class="section-cta"><a class="btn" href="#beta">Chcę dostęp jako pierwszy</a></p>
-  </div>
-  <ul class="pains">
-    <li><h3>Rozproszone dane</h3><p>Składki w arkuszu, obecności na kartce, obserwacje w głowach trenerów.</p></li>
-    <li><h3>Wartości na ścianie</h3><p>Wizja jest w prezentacji, ale nie widać jej na treningu.</p></li>
-    <li><h3>Decyzje bez danych</h3><p>Skład i obciążenia ustalane na wyczucie.</p></li>
-  </ul>
+<section class="people">
+  <figure><img src="assets/foto/trener.webp" width="1248" height="832" loading="lazy" alt="Trenerka pokazuje zawodnikowi ustawienie na boisku"><figcaption><h2>Trener i&nbsp;zawodnik</h2><p>Jeden plan i&nbsp;jedna historia rozwoju.</p></figcaption></figure>
+  <figure><img src="assets/foto/rodzic.webp" width="1248" height="832" loading="lazy" alt="Ojciec i córka z piłką wracają z treningu"><figcaption><h2>Rodzic</h2><p>Spokój: płatności, kalendarz i&nbsp;postępy dziecka.</p></figcaption></figure>
 </section>
 
 <section class="values" id="wartosci">
-  <div class="values-head">
-    <h2>Duże kluby mają spisane wartości. A&nbsp;Wasza akademia?</h2>
-    <p>Bez wspólnych wartości każdy trener uczy po swojemu. Gdy klub je wybierze, dziecko słyszy to samo w&nbsp;szatni, na boisku i&nbsp;w&nbsp;domu, a&nbsp;cała akademia rozwija się spójnie.</p>
-  </div>
-  <p class="values-hint" id="values-hint">Te wartości podają duże kluby. Kliknij i&nbsp;zobacz, jak wyglądają na co dzień.</p>
-  <div class="value-list" role="group" aria-labelledby="values-hint">
-    <button type="button" data-value="szacunek" aria-pressed="true"><b>Szacunek</b> <span>Barcelona, Real Madryt, Man United, Arsenal, Juventus, Atalanta</span></button>
-    <button type="button" data-value="pokora" aria-pressed="false"><b>Pokora</b> <span>Barcelona, Real Madryt, Man United, Arsenal, Atalanta</span></button>
-    <button type="button" data-value="zespol" aria-pressed="false"><b>Praca zespołowa</b> <span>Barcelona, Real Madryt, Juventus, Atalanta</span></button>
-    <button type="button" data-value="zaangazowanie" aria-pressed="false"><b>Zaangażowanie</b> <span>Barcelona, Real Madryt, Juventus, Atalanta</span></button>
-    <button type="button" data-value="wlasna" aria-pressed="false"><b>Wasza wartość</b> <span>To, co wyróżnia Waszą akademię</span></button>
-    <div class="value-info" id="value-info" aria-live="polite">
-      <h3>Szacunek</h3>
-      <p>Każdego traktujemy godnie: kolegę, rywala, sędziego i&nbsp;pracownika klubu.</p>
-      <dl>
-        <div><dt>Zawodnik</dt><dd>Podaje rękę rywalowi i&nbsp;nie komentuje decyzji sędziego.</dd></div>
-        <div><dt>Trener</dt><dd>Zwraca się do dzieci po imieniu i&nbsp;nie krzyczy na nie.</dd></div>
-        <div><dt>Rodzic</dt><dd>Kibicuje bez obrażania rywali i&nbsp;sędziego.</dd></div>
-      </dl>
+  <picture>
+    <source media="(max-width:860px)" srcset="assets/foto/druzyna-tel.webp" width="900" height="894">
+    <img src="assets/foto/druzyna.webp" width="2000" height="1125" loading="lazy" alt="Drużyna stoi w kręgu, jeden z zawodników mówi do kolegów">
+  </picture>
+  <div class="values-text">
+    <h2>Jakie wartości łączą Waszą drużynę?</h2>
+    <div class="value-list" role="group" aria-label="Wartości dużych klubów">
+      <button type="button" data-value="szacunek" aria-pressed="true">Szacunek</button>
+      <button type="button" data-value="pokora" aria-pressed="false">Pokora</button>
+      <button type="button" data-value="zespol" aria-pressed="false">Praca zespołowa</button>
+      <button type="button" data-value="zaangazowanie" aria-pressed="false">Zaangażowanie</button>
+      <button type="button" data-value="wlasna" aria-pressed="false">Wasza wartość</button>
     </div>
+    <div class="value-info" id="value-info" aria-live="polite"><p class="say">Podaję rękę rywalowi i&nbsp;nie komentuję decyzji sędziego.</p><p>Tę wartość podają: Barcelona, Real Madryt, Man United, Arsenal, Juventus, Atalanta.</p></div>
+    <div class="values-foot"><p>Pomożemy Wam wybrać własne i&nbsp;przełożyć je na zachowania.</p><a class="btn btn-dark" href="#beta">Chcę ustalić wartości akademii</a></div>
+    <details class="values-src"><summary>Źródła</summary><p>Sprawdzone 29 grudnia 2026: <a href="https://www.fcbarcelona.com/en/card/1602330/values" target="_blank" rel="noopener">Barcelona</a>, <a href="https://www.realmadrid.com/en-US/the-club/values" target="_blank" rel="noopener">Real Madryt</a>, <a href="https://www.manutd.com/en/academy" target="_blank" rel="noopener">Man United</a>, <a href="https://www.arsenal.com/news/lifelong-learners-in-sustainability-aNjfV3w0awIw" target="_blank" rel="noopener">Arsenal</a>, <a href="https://www.juventus.com/it/academy/filosofia" target="_blank" rel="noopener">Juventus</a>, <a href="https://www.atalanta.it/news/inaugurata-ufficialmente-laccademia-favini" target="_blank" rel="noopener">Atalanta</a>. Nazwy wartości uprościliśmy. Kluby nie współpracują z&nbsp;Clubovią.</p></details>
   </div>
-  <div class="values-help">
-    <h3>Pomożemy Wam ustalić własne</h3>
-    <ol>
-      <li><b>Pytamy</b> zarząd o&nbsp;kierunek i&nbsp;zasady akademii.</li>
-      <li><b>Proponujemy</b> wizję i&nbsp;do pięciu wartości. Zatwierdzacie je Wy.</li>
-      <li><b>Przekładamy</b> je na zachowania, które widać na treningu.</li>
-    </ol>
-    <a class="btn btn-dark" href="#beta">Chcę ustalić wartości akademii</a>
-  </div>
-  <p class="values-src">Źródła, 29 grudnia 2026: <a href="https://www.fcbarcelona.com/en/card/1602330/values" target="_blank" rel="noopener">Barcelona</a>, <a href="https://www.realmadrid.com/en-US/the-club/values" target="_blank" rel="noopener">Real Madryt</a>, <a href="https://www.manutd.com/en/academy" target="_blank" rel="noopener">Man United</a>, <a href="https://www.arsenal.com/news/lifelong-learners-in-sustainability-aNjfV3w0awIw" target="_blank" rel="noopener">Arsenal</a>, <a href="https://www.juventus.com/it/academy/filosofia" target="_blank" rel="noopener">Juventus</a>, <a href="https://www.atalanta.it/news/inaugurata-ufficialmente-laccademia-favini" target="_blank" rel="noopener">Atalanta</a>. Nazwy wartości uprościliśmy. Kluby nie współpracują z&nbsp;Clubovią.</p>
-</section>
-
-<section id="filary">
-  <div class="pillars-side">
-    <h2>Pięć filarów Clubovii</h2>
-    <canvas id="board" aria-hidden="true"></canvas>
-  </div>
-  <div class="pillars">
-    <article><span>01</span><h3>Tożsamość i zarządzanie</h3><p>Wizja, wartości i standardy akademii przełożone na obserwowalne zachowania. CRM, nabory, dokumenty, komunikacja i pełne finanse — składki, obozy, turnieje, sprzęt i koszty.</p></article>
-    <article><span>02</span><h3>Szkolenie i mecze</h3><p>Plany treningów i mikrocykli, taktyka, mecze, analiza rywala i wspólna kadra pierwszego zespołu, rezerw i juniorów.</p></article>
-    <article><span>03</span><h3>Rozwój zawodnika</h3><p>Player 360: jeden profil i jedna historia. Performance Game System™ — Tożsamość → Reakcja → Wykonanie, samoocena, nawyki, zadania domowe, testy.</p></article>
-    <article><span>04</span><h3>Trenerzy i specjaliści</h3><p>Standard kompetencji trenera i jego rozwój. Potrzeba zawodnika trafia do właściwego specjalisty: mental, motoryka, technika, fitness.</p></article>
-    <article><span>05</span><h3>Dane, AI i doskonalenie</h3><p>Second Coach proponuje strategię na rywala, plan mikrocyklu i opcje kadrowe — z uzasadnieniem i źródłami. Retrospektywy i 1% usprawnienia w rytmie Agile.</p></article>
-  </div>
-</section>
-
-<section id="widoki">
-  <h2>Jeden system, cztery widoki pracy</h2>
-  <div class="views">
-    <div class="tabs" role="tablist" aria-label="Jeden system, cztery widoki pracy">
-      <button class="tab" role="tab" id="tab-dyrektor" aria-controls="view-panel" data-view="dyrektor">Dyrektor</button>
-      <button class="tab" role="tab" id="tab-trener" aria-controls="view-panel" data-view="trener">Trener</button>
-      <button class="tab" role="tab" id="tab-zawodnik" aria-controls="view-panel" data-view="zawodnik">Zawodnik</button>
-      <button class="tab" role="tab" id="tab-rodzic" aria-controls="view-panel" data-view="rodzic">Rodzic</button>
-    </div>
-    <div class="view-panel" id="view-panel" role="tabpanel" tabindex="0"></div>
-  </div>
-  <p class="section-cta"><a class="btn" href="#beta">Zapisz moją akademię na listę beta</a></p>
 </section>
 
 <section class="coach" id="second-coach">
   <div class="coach-row">
     <div>
-      <h2>Second Coach: drugi trener w sztabie</h2>
-      <p class="coach-lead">Zadajesz pytanie przed meczem. Dostajesz trzy warianty gry, a do każdego plan treningu, propozycję kadry i uzasadnienie.</p>
-      <p class="coach-rule">Decyzja zostaje po stronie trenera.</p>
+      <h2>Second&nbsp;Coach: drugi trener w&nbsp;sztabie</h2>
+      <p class="coach-lead">Pytasz przed meczem. Dostajesz trzy warianty gry z&nbsp;uzasadnieniem.</p>
+      <p class="coach-rule">Decyzja należy do trenera.</p>
     </div>
     <div class="demo">
       <div class="ask"><span>Trener pyta</span><p>„Jak zagrać z kolejnym przeciwnikiem?”</p></div>
@@ -163,69 +137,30 @@
       </div>
     </div>
   </div>
-  <div class="pgs">
-    <div>
-      <h2>Performance Game System™</h2>
-      <p>Zawodnik pracuje nad jednym nawykiem przez 7 dni. Potem porównuje swoją ocenę z oceną trenera.</p>
-    </div>
-    <ol class="week">
-      <li><b>Start</b><span>Cel</span></li>
-      <li><b>Codziennie</b><span>Jedno małe zadanie: mental, nawyki, technika lub regeneracja</span></li>
-      <li><b>Dzień 7</b><span>Podsumowanie</span></li>
-    </ol>
-  </div>
-</section>
-
-<section id="moduly">
-  <h2>14 modułów jednego ekosystemu</h2>
-  <p class="muted">Kliknij moduł, aby zobaczyć, za co odpowiada.</p>
-  <div class="squad" id="squad">
-    <svg viewBox="0 0 1050 680" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1h1048v678H1zM525 1v678M1 138h165v404H1M1 248h55v184H1M1049 138H884v404h165M1049 248h-55v184h55M166 267a92 92 0 0 1 0 146M884 267a92 92 0 0 0 0 146M617 340a92 92 0 1 1-184 0a92 92 0 1 1 184 0"/></svg>
-    <ul class="modules">
-      <li style="--x:9;--y:50"><button type="button" aria-pressed="true" aria-controls="module-info" data-about="Wizja, wartości i standardy akademii przełożone na codzienne zachowania.">Academy Identity</button></li>
-      <li style="--x:28;--y:12"><button type="button" aria-pressed="false" aria-controls="module-info" data-about="Nabory, dokumenty i komunikacja w jednym miejscu.">CRM i zarządzanie</button></li>
-      <li style="--x:28;--y:37"><button type="button" aria-pressed="false" aria-controls="module-info" data-about="Składki, obozy, turnieje, sprzęt i koszty. Od razu widać zaległości.">Academy Finance</button></li>
-      <li style="--x:28;--y:62"><button type="button" aria-pressed="false" aria-controls="module-info" data-about="Jeden profil i jedna historia zawodnika, także po zmianie trenera lub sezonu.">Player 360</button></li>
-      <li style="--x:28;--y:87"><button type="button" aria-pressed="false" aria-controls="module-info" data-about="Plany treningów i mikrocykli, także pod kolejnego rywala.">Training Planner</button></li>
-      <li style="--x:48;--y:22"><button type="button" aria-pressed="false" aria-controls="module-info" data-about="7-dniowe sprinty, nawyki i samoocena zestawiona z oceną trenera.">Performance Game System™</button></li>
-      <li style="--x:48;--y:50"><button type="button" aria-pressed="false" aria-controls="module-info" data-about="Testy zawodników i wykres ich postępów.">Testing &amp; Performance</button></li>
-      <li style="--x:48;--y:78"><button type="button" aria-pressed="false" aria-controls="module-info" data-about="Standard kompetencji trenera i jego rozwój.">Coach Development</button></li>
-      <li style="--x:68;--y:12"><button type="button" aria-pressed="false" aria-controls="module-info" data-about="Potrzeba zawodnika trafia do właściwego specjalisty: mental, motoryka, technika, fitness.">Specialist Network</button></li>
-      <li style="--x:68;--y:37"><button type="button" aria-pressed="false" aria-controls="module-info" data-about="Mecze, taktyka i analiza rywala.">Match &amp; Opposition</button></li>
-      <li style="--x:68;--y:62"><button type="button" aria-pressed="false" aria-controls="module-info" data-about="Wspólna kadra pierwszego zespołu, rezerw i juniorów.">Squad Intelligence</button></li>
-      <li style="--x:68;--y:87"><button type="button" aria-pressed="false" aria-controls="module-info" data-about="Warianty strategii, plan mikrocyklu i opcje kadrowe z uzasadnieniem.">Second Coach</button></li>
-      <li style="--x:89;--y:28"><button type="button" aria-pressed="false" aria-controls="module-info" data-about="Płatności, kalendarz i raport rozwoju dziecka w jednym portalu.">Parent Portal &amp; Media</button></li>
-      <li style="--x:89;--y:72"><button type="button" aria-pressed="false" aria-controls="module-info" data-about="KPI akademii, alerty i raporty dla zarządu.">Academy Intelligence</button></li>
-    </ul>
-    <div class="module-info" id="module-info" aria-live="polite"><h3>Academy Identity</h3><p>Wizja, wartości i standardy akademii przełożone na codzienne zachowania.</p></div>
-  </div>
 </section>
 
 <section id="faq">
-  <h2>Pytania o wersję beta</h2>
+  <h2>Krótko o&nbsp;becie</h2>
   <div class="faq-list">
   <div>
     <details name="faq"><summary>Dla kogo jest wersja beta?</summary><p>Dla wybranych klubów i akademii piłkarskich, które chcą pracować w jednym systemie i dzielić się opinią z codziennej pracy.</p></details>
-    <details name="faq"><summary>Co daje zapis na listę?</summary><p>Miejsce w kolejce. Zaproszenia wysyłamy w kolejności zgłoszeń.</p></details>
     <details name="faq"><summary>Czy zapis zobowiązuje do zakupu?</summary><p>Nie. Warunki poznasz przed zaproszeniem i wtedy podejmiesz decyzję.</p></details>
   </div>
   <div>
-    <details name="faq"><summary>Czy Clubovia zastąpi nasze obecne narzędzia?</summary><p>Taki jest kierunek: jeden system zamiast arkuszy i komunikatorów. Zakres wdrożenia ustalamy z akademią.</p></details>
-    <details name="faq"><summary>Kiedy rusza beta i ile kosztuje?</summary><p>Zaproszenia wysyłamy falami. Zapis na listę jest bezpłatny, a warunki udziału przedstawimy przed zaproszeniem.</p></details>
     <details name="faq"><summary>Co z danymi zawodników i RODO?</summary><p>Każda rola ma własne uprawnienia, a zgody rodziców są w jednym miejscu. Szczegóły ustalamy z akademią przed wdrożeniem.</p></details>
+    <details name="faq"><summary>Co jest w systemie?</summary><p>14 modułów: Academy Identity, CRM i zarządzanie, Academy Finance, Player 360, Training Planner, Performance Game System™, Testing &amp; Performance, Coach Development, Specialist Network, Match &amp; Opposition, Squad Intelligence, Second Coach, Parent Portal &amp; Media, Academy Intelligence.</p></details>
   </div>
   </div>
 </section>
 
 <section id="beta" class="beta">
-  <div class="beta-side">
-  <h2>Zapisz się jako pierwszy na listę beta</h2>
-  <ul class="gains">
-    <li>Zaproszenia wysyłamy w kolejności zgłoszeń</li>
-    <li>Zapis zajmuje mniej niż minutę</li>
-    <li>Bez zobowiązania do zakupu</li>
-  </ul>
-  </div>
+  <picture>
+    <source media="(max-width:860px)" srcset="assets/foto/radosc-tel.webp" width="900" height="938">
+    <img src="assets/foto/radosc.webp" width="2000" height="1125" loading="lazy" alt="Czterej zawodnicy cieszą się po golu">
+  </picture>
+  <div class="beta-text">
+  <h2>Zagrajmy razem</h2>
+  <p>Zapis trwa mniej niż minutę i&nbsp;nie zobowiązuje do zakupu.</p>
   <form id="signup-form" novalidate>
     <div class="fields">
     <label>E-mail<input name="email" type="email" required autocomplete="email" placeholder="np. dyrektor@twojaakademia.pl"></label>
@@ -251,12 +186,14 @@
     </div>
     <p class="form-msg" id="form-msg" role="status" tabindex="-1"></p>
   </form>
+  </div>
 </section>
 
 </main>
 
 <footer>
   <img class="logo" src="assets/logo-ciemne.svg" alt="clubovia">
+  <p>Zdjęcia są ilustracyjne, wygenerowane przez AI. Nie przedstawiają prawdziwych osób.</p>
   <p>clubovia.pl · CODZIENNIE +1%</p>
 </footer>
 

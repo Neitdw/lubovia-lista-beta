@@ -94,72 +94,6 @@
     }
   });
 
-  /* ---------- Koszulki: lekko kołyszą się od przewijania ---------- */
-  const shirts = [...document.querySelectorAll('.shirt')].map(el => ({ el, a: 0, v: 0 }));
-  let prevY = scrollY;
-  scene($('rail'), (time, dt) => {
-    const speed = clamp((scrollY - prevY) / Math.max(dt, .008) / 1000, -3, 3); prevY = scrollY;
-    if (calm.matches) return;
-    shirts.forEach((s, i) => {
-      s.v += (speed * (26 + i * 7) * (i % 2 ? -1 : 1) - s.a * 38 - s.v * 2.6) * dt;
-      s.a = clamp(s.a + s.v * dt, -7, 7);
-      s.el.style.setProperty('--sway', s.a.toFixed(2) + 'deg');
-    });
-  });
-
-  const TEAM = [[.5, .92], [.14, .7], [.38, .76], [.62, .76], [.86, .7], [.27, .49], [.5, .55], [.73, .49], [.17, .22], [.5, .15], [.83, .22]];
-  const LINKS = [[0, 2], [0, 3], [1, 2], [2, 3], [3, 4], [1, 5], [2, 6], [3, 6], [4, 7], [5, 6], [6, 7], [5, 8], [6, 9], [7, 10], [8, 9], [9, 10]];
-  /* ---------- Filary: ta sama jedenastka przyjmuje pięć ustawień ---------- */
-  const board = $('board'), list = document.querySelector('.pillars'), articles = [...list.children];
-  const chain = Array.from({ length: 10 }, (_, i) => [i, i + 1]);
-  const FORMS = [
-    { pts: TEAM.map(p => [...p, 1]), links: LINKS },
-    { pts: [[.5, .9, 1], [.1, .5, 1], [.36, .68, 1], [.64, .68, 1], [.9, .46, 1], [.28, .4, 1], [.52, .47, 1], [.74, .32, 1], [.16, .17, 1], [.5, .13, 1.35], [.84, .14, 1]], links: [[0, 2], [2, 6], [6, 5], [5, 8], [8, 9]], arrows: true, rivals: [[.24, .28], [.42, .26], [.6, .25], [.78, .23], [.38, .56], [.62, .57]] },
-    { pts: TEAM.map((_, i) => { const t = i / 10; return [.07 + .8 * t, .9 - .68 * t ** 1.5, .35 + 2.3 * t * t]; }), links: chain },
-    { pts: [[.5, .16, 1.3], [.86, .5, 1.3], [.5, .84, 1.3], [.14, .5, 1.3], [.25, .25, .45], [.75, .25, .45], [.5, .5, 2.6], [.75, .75, .45], [.25, .75, .45], [.37, .2, .3], [.63, .8, .3]], links: [[0, 6], [1, 6], [2, 6], [3, 6]], names: ['mental', 'motoryka', 'technika', 'fitness'] },
-    { pts: TEAM.map((_, i) => [.06 + .088 * i, .88 - .15 * Math.floor(i / 2), i === 10 ? 1.7 : .85]), links: chain, steps: true }
-  ];
-  const men = FORMS[0].pts.map(p => ({ x: p[0], y: p[1], r: p[2], vx: 0, vy: 0, vr: 0 }));
-  const alpha = FORMS.map((_, i) => i ? 0 : 1);
-  scene(board, (time, dt) => {
-    const [c, w, h] = fit(board), still = calm.matches, mid = innerHeight * (innerWidth < 861 ? .72 : .55);
-    let now = 0, best = 1e9;
-    articles.forEach((a, i) => { const b = a.getBoundingClientRect(), d = Math.abs((b.top + b.bottom) / 2 - mid); if (d < best) { best = d; now = i; } });
-    list.classList.add('live'); articles.forEach((a, i) => a.classList.toggle('now', i === now));
-    const F = FORMS[now], R = clamp(Math.min(w, h) / 38, 7, 14), m = 3;
-    const X = x => w * (.04 + .92 * x), Y = y => h * (.04 + .92 * y);
-    // połowa boiska jako tło tablicy
-    c.strokeStyle = '#4b4b47'; c.lineWidth = 2;
-    c.strokeRect(m, m, w - 2 * m, h - 2 * m);
-    c.strokeRect(w * .22, m, w * .56, h * .24); c.strokeRect(w * .37, m, w * .26, h * .09);
-    c.beginPath(); c.arc(w / 2, h - m, Math.min(w, h) * .17, Math.PI, TAU); c.stroke();
-    men.forEach((q, i) => {
-      const [x, y, r] = F.pts[i];
-      if (still) { q.x = x; q.y = y; q.r = r; return; }
-      const stiff = 62 - i * 2.4;
-      for (const [key, vel, to] of [['x', 'vx', x], ['y', 'vy', y], ['r', 'vr', r]]) { q[vel] += ((to - q[key]) * stiff - q[vel] * 13) * dt; q[key] += q[vel] * dt; }
-    });
-    FORMS.forEach((G, g) => {
-      alpha[g] = still ? +(g === now) : lerp(alpha[g], +(g === now), 1 - Math.exp(-dt * (g === now ? 3.2 : 12)));
-      if (alpha[g] < .01) return;
-      c.globalAlpha = alpha[g]; c.strokeStyle = YELLOW; c.lineWidth = 2.5;
-      (G.rivals || []).forEach(([x, y]) => { const s = R * .6; x = X(x); y = Y(y); c.save(); c.strokeStyle = WHITE; c.beginPath(); c.moveTo(x - s, y - s); c.lineTo(x + s, y + s); c.moveTo(x + s, y - s); c.lineTo(x - s, y + s); c.stroke(); c.restore(); });
-      G.links.forEach(([a, b]) => {
-        const p = men[a], q = men[b], x1 = X(p.x), y1 = Y(p.y), x2 = X(q.x), y2 = Y(q.y);
-        c.beginPath(); c.moveTo(x1, y1);
-        if (G.steps) c.lineTo(x2, y1);
-        if (!G.arrows) { c.lineTo(x2, y2); c.stroke(); return; }
-        const ang = Math.atan2(y2 - y1, x2 - x1), gap = R * q.r + 6, ex = x2 - Math.cos(ang) * gap, ey = y2 - Math.sin(ang) * gap;
-        c.lineTo(ex, ey); c.stroke();
-        c.beginPath(); c.moveTo(ex, ey); c.lineTo(ex - 11 * Math.cos(ang - .5), ey - 11 * Math.sin(ang - .5)); c.lineTo(ex - 11 * Math.cos(ang + .5), ey - 11 * Math.sin(ang + .5)); c.closePath(); c.fillStyle = YELLOW; c.fill();
-      });
-      c.fillStyle = WHITE; c.font = `680 ${clamp(w / 32, 14, 18)}px Archivo, sans-serif`; c.textAlign = 'center';
-      (G.names || []).forEach((n, i) => c.fillText(n, clamp(X(men[i].x), 46, w - 46), Y(men[i].y) + (i ? R * 1.3 + 22 : -R * 1.3 - 11)));
-    });
-    c.globalAlpha = 1;
-    men.forEach(q => dot(c, X(q.x), Y(q.y), R * q.r, YELLOW));
-  });
-
   /* ---------- Przycisk na telefonie: tylko gdy nie widać innego wezwania ---------- */
   const sticky = document.querySelector('.sticky-cta'), seen = new Set([1]);
   sticky.classList.add('off');
@@ -168,5 +102,5 @@
     es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
     sticky.classList.toggle('off', seen.size > 0);
   });
-  document.querySelectorAll('.hero, .section-cta, #beta').forEach(el => hide.observe(el));
+  document.querySelectorAll('.hero, .values-foot, #beta').forEach(el => hide.observe(el));
 })();
