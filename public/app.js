@@ -84,7 +84,11 @@ values.forEach((b, i) => {
 });
 valueInfo.style.order = 1;
 
+// Podgląd bez serwera (scripts/podglad.js): zapis i licznik są wyłączone
+const PREVIEW = 'podglad' in document.documentElement.dataset;
+
 async function refreshCount() {
+  if (PREVIEW) return;
   try {
     const r = await fetch('/api/signups/count');
     const { total } = await r.json();
@@ -101,6 +105,7 @@ document.getElementById('signup-form').addEventListener('submit', async e => {
     role: f.role.value, players: f.players.value, consent: f.consent.checked
   };
   msg.classList.remove('error');
+  if (PREVIEW) { msg.textContent = 'To podgląd strony. Zapis na listę jest tu wyłączony i nic nie zostało wysłane.'; return; }
   send.disabled = true;
   msg.textContent = 'Zapisuję…';
   try {

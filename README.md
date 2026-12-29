@@ -39,6 +39,20 @@ Klucz ustawiasz zmienną środowiskową `ADMIN_KEY` (domyślnie `clubovia-admin`
 **zmień przed publikacją**). Widok pokazuje listę zgłoszeń i eksport CSV
 (`/admin.csv?key=TWOJ_KLUCZ`).
 
+## Podgląd na Netlify
+
+Adres: https://clubovia-podglad.netlify.app (ukryty przed wyszukiwarkami). To same pliki
+strony, bez `server.js`: zapis na listę jest tam wyłączony i formularz mówi o tym wprost.
+
+```bash
+npm run podglad          # wgrywa bieżącą wersję z public/
+npm run podglad:cofnij   # wraca do poprzedniej wersji (albo: -- ID)
+npm run podglad:lista    # ostatnie wersje
+```
+
+Potrzebny klucz Netlify w `NETLIFY_AUTH_TOKEN` albo ścieżka do pliku z kluczem
+w `NETLIFY_AUTH_TOKEN_FILE`. Klucza nie dodawaj do repozytorium.
+
 ## Struktura
 
 - `server.js` — serwer HTTP bez frameworka: pliki statyczne, API zapisów, widok admina.
